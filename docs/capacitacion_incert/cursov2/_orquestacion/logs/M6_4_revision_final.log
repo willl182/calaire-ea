@@ -1,0 +1,15 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Claude Code doesn't recognize the model "gpt-6.1-sol", so it assumes a context window of 200k tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+[claude-code:unrecognized_model] {"model":"gpt-6.1-sol","query_source":"generate_session_title"}
+**Veredicto: APROBADA CON OBSERVACIONES.**
+
+Informe con tabla de controles: [_orquestacion/revision_final_M6.md](_orquestacion/revision_final_M6.md).
+
+- **279 fórmulas** verificadas mediante recálculo independiente con LibreOffice: **cero discrepancias de caché y cero errores de fórmula**.
+- Exportadas las nueve hojas a CSV en `/tmp`.
+- Corregidos en el generador: visualización de tolerancias pequeñas, rutas de fuentes en README, acciones vacías de Auditoria, dimensiones explícitas y validación completa de cabeceras CSV.
+- Libro regenerado con `python3 -I`.
+
+Se conserva deliberadamente **`REVISAR` en Comparativa!L20**: Thermo 42i da **1.889444363**, frente a **1.890** del SOL, por redondeos intermedios. No se alteraron referencias ni tolerancias para forzar su aprobación. Los doce riesgos de Auditoria también permanecen abiertos.
+
+No se realizó inspección visual ni prueba en Excel. No se hicieron commits ni se modificaron otros archivos del proyecto.

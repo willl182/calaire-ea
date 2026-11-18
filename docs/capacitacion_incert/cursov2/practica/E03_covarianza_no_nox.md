@@ -85,6 +85,7 @@ El cálculo directo de las 60 diferencias debe dar aproximadamente 0.872 nmol/mo
 - Identidad `s_D²≈s_X²+s_N²-2s_XN` dentro de 1 % por cálculo sin redondear.
 - Sin salto, alarma ni deriva >1 nmol/mol/h durante la serie.
 - La covarianza debe medirse, no imponerse. Un resultado negativo, cero o positivo puede ser válido si está respaldado por datos.
+- Para un resultado defendible, la covarianza debe medirse al nivel de NO₂ que se va a reportar (esta serie se hace a ~200 nmol/mol). Si se combina con un nivel de E04 distinto, el cálculo se etiqueta como demostración, no como resultado.
 - Si la sincronización entre canales no puede demostrarse, el ensayo no sirve para un presupuesto diferencial dinámico.
 
 ## Seguridad

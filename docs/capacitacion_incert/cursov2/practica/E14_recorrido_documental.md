@@ -55,7 +55,7 @@ X=(99.90-(-0.40))/1.0030=100.00\ \mathrm{nmol/mol},\qquad
 U=0.50+0.010(100)=1.50,\qquad u=0.75\ \mathrm{nmol/mol}.
 \]
 
-Si la hoja existente usaba `X=(I+b)/m`, el resultado sería `(99.90−0.40)/1.003=99.20 nmol/mol`: error documental de `−0.80 nmol/mol`. Resultado E14: cadena **condicionada/no conforme documentalmente** hasta corregir la fórmula, preservar los datos y recalcular las verificaciones afectadas. Si el certificado global ya cubre regresión y repetibilidad, no se añaden `u(m)` y `u(b)` otra vez.
+Convención del certificado `I = m·X + b`, luego `X=(I−b)/m`; con `b=−0.40`, el numerador es `I−b = 99.90+0.40 = 100.30`. Si la hoja existente usaba `X=(I+b)/m` (signo de `b` invertido), el numerador sería `99.90−0.40 = 99.50` y el resultado `99.50/1.003=99.20 nmol/mol`: error documental de `−0.80 nmol/mol`. Resultado E14: cadena **condicionada/no conforme documentalmente** hasta corregir la fórmula, preservar los datos y recalcular las verificaciones afectadas. Si el certificado global ya cubre regresión y repetibilidad, no se añaden `u(m)` y `u(b)` otra vez.
 
 ## Criterios de aceptación
 

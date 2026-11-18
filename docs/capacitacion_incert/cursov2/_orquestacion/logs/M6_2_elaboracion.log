@@ -1,0 +1,11 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Claude Code doesn't recognize the model "gpt-6-luna", so it assumes a context window of 200k tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+[claude-code:unrecognized_model] {"model":"gpt-6-luna","query_source":"generate_session_title"}
+**Implementación realizada** en `_orquestacion/generar_memoria_M6.py` y generado `memoria_calculo_M6.xlsx`. No hice commits ni edité otros archivos.
+
+- **OK** — El generador usa solo la biblioteca estándar, lee ambos CSV y construye las nueve hojas en el orden definido.
+- **OK** — ZIP válido y todas las partes XML parseables.
+- **OK** — Las cachés numéricas principales cuadran con las referencias del BRIEF: ajustes GPT, covarianza, Tipo B y comparativa.
+- **REVISAR** — Anexo F: `uc` derivada de la suma publicada es 5.5136 frente a 5.5; la tolerancia definida produce discrepancia. Se conserva la diferencia documentada.
+- **OK** — LibreOffice recalculó el libro; los valores recalculados coinciden con las cachés inspeccionadas.
+- **REVISAR** — No comprobé todos los controles, rangos y fórmulas del diseño uno por uno; los resultados anteriores no certifican cada celda.

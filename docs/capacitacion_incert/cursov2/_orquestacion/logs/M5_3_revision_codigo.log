@@ -1,0 +1,29 @@
+Revisión terminada. Corregí los defectos claros en `_orquestacion/generar_memoria_M5.py`, lo regeneré con `python3 -I` y dejé el informe en `_orquestacion/revision_codigo_M5.md`. No hice commits ni toqué otros archivos.
+
+**Verificación**
+- El script termina con código 0 y valida el ZIP y el XML de todas las partes.
+- Copié el libro sin cachés y LibreOffice lo recalculó. Las 629 fórmulas coinciden con las cachés. Antes de la revisión había 24 diferencias.
+- No hay errores de hoja. Conformidad E8 = `CONFORME`. Auditoria E7:E11 = `OK`. Auditoria E2:E6 = `REVISAR`, a propósito, como avisos documentales.
+- Los valores de referencia coinciden con el BRIEF y el diseño.
+- Pruebas de sensibilidad (§13.6) en copias temporales: un punto fuera de 1.5 nmol/mol da `NO CONFORME`. Fijar el límite de s_m igual al valor calculado da `REVISAR` (criterio estricto). Las referencias SOL no se actualizan solas.
+
+**Defectos corregidos**
+1. `Datos!Z` tenía la caché igual a X en vez de X − media. Era el único desajuste con el recálculo.
+2. Conformidad E8 y F2:F8 tenían cachés fijas. E4:E5 solo comprobaban el mínimo en la caché.
+3. Auditoria E7:E11 tenían cachés fijas, ahora calculadas.
+4. Contrastes B13:B14 usaban la misma varianza GUM para ambos orígenes.
+5. Faltaba el formato condicional REVISAR / NO CONFORME. Lo añadí, con su `dxf`.
+6. El estilo de control no estaba en negrita. Añadí la fuente.
+7. Las alturas de fila de texto eran 24 pt; ahora 64 pt, y README 76 pt.
+8. Estilos de Global B6:B8 y Contrastes C7/C15 no coincidían con el diseño.
+9. Las fuentes de Estabilidad, Global y Contrastes eran un texto genérico. Ahora cada fila indica su sección del SOL.
+10. Typo en el encabezado `abs(residuo global)`. Ancho de `Datos!Q` ajustado a 13.
+11. Las cachés pasan de 15 cifras a precisión completa (`repr`).
+12. Añadí `_xlnm._FilterDatabase` para los dos filtros.
+13. Eliminé código muerto (`tab()`, `setv`, `vals`, `import sys`, expresiones `if False`).
+
+**Pendientes (requieren decisión o no se hicieron)**
+- **Contradicción en el diseño:** Conformidad C:D se describe como evidencia congelada (gris), pero el §9 pide estilo amarillo. La decisión usa `Parametros`, así que editar C:D no cambia nada. Lo implementé como dice el §9. ¿Lo pasamos a gris?
+- Auditoria D7 contiene una instrucción para el generador, no un texto para el lector.
+- El script sigue con líneas muy largas. No lo reestructuré.
+- No abrí el libro en Excel. La apariencia se verificó en XML y con LibreOffice.

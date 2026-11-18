@@ -749,6 +749,46 @@ Antes de aprobar el informe:
 
 ---
 
+## Curva de calibración: dos métodos
+
+Para una regresión lineal OLS con residuos independientes de igual varianza y eje de referencia de incertidumbre despreciable, GUM H.3 (ejemplo de correcciones de un termómetro) parametriza la recta como \(b(t)=y_1+y_2(t-t_0)\), con \(\theta_k=t_k-t_0\), residuos \(e_k=y_k-b(t_k)\),
+
+\[
+s^2=\frac{\sum e_k^2}{n-2},\quad D=n\sum\theta_k^2-(\sum\theta_k)^2,
+\]
+\[
+u^2(y_1)=\frac{s^2\sum\theta_k^2}{D},\quad u^2(y_2)=\frac{ns^2}{D},\quad
+r(y_1,y_2)=-\frac{\sum\theta_k}{\sqrt{n\sum\theta_k^2}}.
+\]
+
+La incertidumbre estándar de la respuesta de la **recta media** es
+
+\[
+u_c^2[b(t)]=u^2(y_1)+(t-t_0)^2u^2(y_2)+2(t-t_0)u(y_1)u(y_2)r(y_1,y_2).
+\]
+
+Con \(t_0=\bar t\), \(\sum\theta_k=0\), por lo que \(r=0\) y desaparece el término cruzado; la incertidumbre de la recta no desaparece. Esta ecuación no incluye por sí sola la dispersión de una lectura individual, que se modela aparte según el mensurando.
+
+EN 14625 y EN 14211 ajustan la recta con todos los puntos, incluido cero, y calculan residuos de las medias por nivel: \(r_c=\bar y_c-(A+Bc)\), \(r_{c,rel}=100r_c/c\) para \(c>0\), \(r_{max}=\max|r_{c,rel}|\); el residuo en cero se evalúa aparte en nmol/mol. Annex A especifica al menos seis niveles **incluido cero** y cinco repeticiones por nivel. Para el presupuesto, \(u_{l,lh}=(r_{max}/100)l_h/\sqrt3\), contribución rectangular; el criterio de aceptación \(4\%\) no es un dato automático. GUM H.3 cuantifica parámetros/covarianza de la recta media; EN caracteriza falta de ajuste en su evaluación de desempeño. No se suman como dos filas del mismo efecto; solo cabe combinar efectos distintos, sin solapamiento demostrado. El ejemplo sintético reproducible está en SOL_M5, §7. (GUM H.3, pp. físicas 97–101; EN 14625, Annex A, pp. 50–51, Tabla 1, pp. 19–20 y E.3.2, ecuación E.11, p. 64; EN 14211, Annex A, pp. 55–56 y E.3.2, ecuación E.11, p. 70.)
+
+## Qué estimar en un analizador de O₃
+
+Alcance: presupuesto del analizador O₃; no incluye presupuestos propios del SRP/fotómetro primario ni del patrón de transferencia. Sí incluye la incertidumbre del gas/patrón de calibración cuando es una entrada del analizador. Las filas aplicables dependen del mensurando y deben estimarse con datos del equipo/sitio, no copiarse de los ejemplos EN.
+
+| Componente | Estimación/evidencia a revisar | Laboratorio y campo |
+|---|---|---|
+| \(u_{r,z},u_{r,lh}\): repetibilidad en cero y a \(l_h\) | Ensayos repetidos del analizador al cero y nivel de evaluación, con promedio y periodo definidos; distinguir lectura individual de promedio. | Laboratorio: repetibilidad al umbral; campo: usar la mayor entre esa repetibilidad y la reproducibilidad de campo (\(u_{r,C}=\max(u_{r,lh},u_{r,f})\)), no sumarlas automáticamente. |
+| \(u_{l,lh}\): falta de ajuste | Réplicas por nivel, medias, residuos relativos y \(r_{max}\); usar \(u_{l,lh}=(r_{max}/100)l_h/\sqrt3\). | Evaluación de laboratorio/desempeño; conservar aparte el test y el criterio de aceptación. |
+| \(u_{cg}\): gas/patrón de calibración | Certificado vigente, concentración, incertidumbre, factor de cobertura y procedimiento de calibración; comprobar qué incluye. | Entrada del analizador en laboratorio y campo; no es el presupuesto del patrón de transferencia. |
+| \(u_{gp},u_{gt},u_{st},u_V\): presión y temperatura del gas, temperatura ambiente y tensión | Ensayos de sensibilidad/rango con registros del montaje; especificación del fabricante solo si corresponde a la condición y base usadas. | Laboratorio: condiciones controladas; campo: condiciones reales y evidencia del sitio. |
+| \(u_{H_2O},u_{int}\): humedad e interferentes | Ensayos propios con matriz pertinente; fichas o literatura sirven para seleccionar ensayos, no sustituyen caracterización local. | Evaluar cuando sean pertinentes al equipo y al aire muestreado; evitar doble conteo con otras filas. |
+| \(u_{av}\): promediación | Ensayo del sistema de adquisición/filtro para el periodo del resultado; series autocorrelacionadas, no asumir reducción \(1/\sqrt n\). | Debe corresponder al promedio real (horario o 8 h). |
+| \(u_{\Delta sc}\): diferencia de puertos | Comparación de la respuesta por los puertos de muestra y calibración. | Laboratorio y campo, cuando sea pertinente al montaje; no cubre automáticamente pérdidas en la línea externa. |
+| \(u_{zg}\): gas cero | Ensayo/certificado de composición e impurezas del aire cero usado en la calibración. | Término adicional de operación real en F/G; sustituir supuestos por evidencia del sitio. |
+| Reproducibilidad y deriva de campo | Historial del analizador, verificaciones/calibraciones entre operadores, condiciones y periodos; cuantificar cambios de cero/span. | Componentes de campo según el modelo; no sumar reproducibilidad y repetibilidad si cubren las mismas variaciones. |
+
+En laboratorio, EN 14625 expresa la combinación como suma de varianzas independientes aplicables (sin el factor 2 de EN 14211, porque O₃ se obtiene de un solo canal y no de la diferencia NOx − NO): \(u_c^2=u_{r,z}^2+u_{r,lh}^2+u_{l,lh}^2+u_{gp}^2+u_{gt}^2+u_{st}^2+u_V^2+u_{H_2O}^2+u_{int}^2+u_{av}^2+u_{\Delta sc}^2+u_{cg}^2\). En campo se conserva \(u_{r,z}\), se sustituye \(u_{r,lh}\) por \(u_{r,C}\) y se agregan derivas de cero/span a largo plazo; la operación real de F/G añade \(u_{zg}\), usando evidencia del sitio. F/G son informativos y no crean obligaciones locales. Sus ejemplos usan \(l_h=120\) nmol/mol para la alerta horaria y \(l_{8h}=60\) nmol/mol para el objetivo de 8 h, no valores por defecto del equipo. (EN 14625:2012, E.3, ecuación E.3 y Tablas E.2–E.3, pp. físicas 61–62; E.3.2, ecuaciones E.6–E.27, pp. 63–69; E.5.1–E.5.2, Tabla E.5 y ecuación E.28, pp. 71–74; F.2, ecuación F.1, pp. 77–78; G.2, ecuación G.1, p. 85; ejemplos F.4/G.4, pp. 84/94.)
+
 # Referencias
 
 1. Joint Committee for Guides in Metrology (JCGM). **JCGM GUM-1:2023, Guide to the expression of uncertainty in measurement — Part 1: Introduction.** First edition, 2023.

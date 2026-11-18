@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$</title>
+$for(header-includes)$
+$header-includes$
+$endfor$
+</head>
+<body>
+<nav id="TOC">
+$table-of-contents$
+</nav>
+<main>
+<header>
+<h1 class="title">$title$</h1>
+<div class="meta">Revisión de la hoja de cálculo FO-AM-132-02 · $fecha$ · $nfig$ capturas</div>
+</header>
+$body$
+</main>
+$for(include-after)$
+$include-after$
+$endfor$
+</body>
+</html>

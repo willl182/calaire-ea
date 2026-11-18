@@ -8,13 +8,13 @@
 
 **Bloque 18–28 min — Corrección por certificado, regresión y residuos.**
 
-Muestre que la indicación de la referencia no siempre es el valor que debe usarse como eje de comparación. Si el certificado simulado define
+Corrija primero la referencia según el certificado simulado:
 
 \[
 X=\frac{I_{ref}-b}{m},
 \]
 
-primero se corrige la indicación \(I_{ref}\), y después se compara el equipo evaluado con \(X\). Los datos originales nunca se sobrescriben. Deben existir columnas distintas para indicación, valor corregido, diferencia y resultado de la regresión.
+Conserve columnas distintas para indicación original, \(X\) corregida, diferencia y predicción; nunca sobrescriba los datos.
 
 Para cada ciclo se ajusta
 
@@ -22,14 +22,42 @@ Para cada ciclo se ajusta
 y_i=b_0+m_0X_i+e_i,
 \]
 
-donde \(m_0\) es la pendiente, \(b_0\) el intercepto y \(e_i\) el residuo. Una pendiente diferente de uno sugiere un efecto proporcional. Un intercepto diferente de cero sugiere un efecto aditivo. El residuo muestra la parte que la recta no explica: un patrón curvo puede revelar falta de ajuste; una tendencia con el orden temporal puede indicar deriva o estabilización incompleta; un punto aislado exige revisar el registro antes de excluirlo.
+La pendiente \(m_0\) informa del efecto proporcional, el intercepto \(b_0\) del aditivo y el residuo \(e_i\) de lo no explicado. \(R^2\) no cuantifica incertidumbre.
 
-**Apoyo en el handout:** ver *Handout teórico GUM–O₃*, §2.1 — Media, desviación estándar e incertidumbre de la media, para interpretar la dispersión de los residuos, y §2.4 — Autocorrelación y tamaño de muestra efectivo, si las lecturas por punto proceden de series promediadas.
+**GUM H.3 — recta media.** Se adapta su ejemplo de corrección de termómetro a la respuesta del UUT: \(t=X\), \(b(t)=y_1+y_2(t-t_0)\). OLS supone residuos independientes de igual varianza y eje \(X\) de incertidumbre despreciable; no incorpora automáticamente el certificado ni dependencias compartidas. Con \(\theta_k=t_k-t_0\), \(e_k=y_k-b(t_k)\):
 
-P1016Y93 describe el ajuste así: “an ordinary least squares linear regression line is fitted to data from all concentration test points to predict the measurement from the candidate transfer standard as a simple linear function of the measurement from the standard of higher authority” (P1016Y93, App. A, §A3, p. física 61). Aclare que la regresión del ejercicio sigue ese procedimiento. Una evaluación metrológica más amplia puede requerir incertidumbre en ambos ejes y covarianzas compartidas.
+\[
+s^2=\frac{\sum e_k^2}{n-2},\quad D=n\sum\theta_k^2-(\sum\theta_k)^2,\quad
+u^2(y_1)=\frac{s^2\sum\theta_k^2}{D},\quad
+u^2(y_2)=\frac{ns^2}{D},\quad
+r(y_1,y_2)=-\frac{\sum\theta_k}{\sqrt{n\sum\theta_k^2}}.
+\]
 
-QUAM App. E.4 señala que la incertidumbre de una concentración predicha depende de dispersión residual, pendiente, número de réplicas, número de puntos y posición respecto del centro de calibración. \(R^2\) no cuantifica por sí solo incertidumbre. OLS presupone una estructura de errores que debe declararse; si el eje de referencia posee incertidumbre relevante puede requerirse otro modelo (QUAM App. E.4, pp. editoriales 115–116; PDF pp. 121–122).
+Para \(b(t)=y_1+y_2(t-t_0)\),
 
-Distinga cobertura: el residual informa falta de ajuste y precisión local; la dispersión de pendientes e interceptos entre ciclos informa estabilidad corta de la función; y la incertidumbre del valor de referencia no queda incluida automáticamente en el residual.
+\[
+u_c^2[b(t)]=u^2(y_1)+(t-t_0)^2u^2(y_2)+2(t-t_0)u(y_1)u(y_2)r(y_1,y_2).
+\]
 
-No use el coeficiente de determinación como única prueba. Una relación casi perfectamente lineal puede conservar una pendiente inaceptable, un intercepto importante o diferencias por punto fuera del límite. La decisión se toma con todos los requisitos declarados.
+Al centrar \(t_0=\bar t\), \(\sum\theta_k=0\), \(r=0\) y desaparece solo el término cruzado. La dispersión de una lectura individual se modela aparte.
+
+**EN — falta de ajuste.** Ajuste con todos los puntos, incluido cero; calcule \(r_c=\bar y_c-(A+Bc)\), \(r_{c,rel}=100r_c/c\) para \(c>0\), \(r_{max}=\max|r_{c,rel}|\) y
+
+\[
+u_{l,lh}=\frac{r_{max}}{100}\frac{l_h}{\sqrt3}.
+\]
+
+Es una contribución rectangular de desempeño, no la covarianza de la recta media. El cero se evalúa aparte en nmol/mol; 4 % es criterio, no dato automático. Annex A pide al menos seis niveles incluido cero y cinco réplicas por nivel: el CSV de tres ciclos solo ilustra el cálculo. Para el mismo efecto **no sume GUM y EN**; documente objetivo y cobertura. SOL_M5, §7, desarrolla el ejemplo; handout, «Curva de calibración», amplía supuestos sin añadir actividad.
+
+**Fuentes:** GUM H.3, pp. físicas 97–101; EN 14625 Annex A, pp. 50–51, Tabla 1, pp. 19–20 y E.3.2/E.11, p. 64; EN 14211 Annex A, pp. 55–56 y E.3.2/E.11, p. 70.
+
+**Apoyo opcional de lectura — no añade actividad.** Selección de residuos de [SOL_M5, §2, paso 3](../modulos/soluciones/SOL_M5.md), calculada con el [CSV sintético existente](../datasets/dataset_verificacion_multipunto.csv): OLS sin ponderar, ocho filas por ciclo, ambos ceros incluidos; \(X=(I_{ref}+0.4)/1.003\), \(e=y-(b_0+m_0X)\). Residuos en nmol/mol; cifras conservadas del cálculo existente.
+
+| Orden en ciclo | Nominal (nmol/mol) | Ciclo 1 | Ciclo 2 | Ciclo 3 |
+|---:|:---|---:|---:|---:|
+| 1 | 0 previo | −0.1624 | −0.1147 | +0.2722 |
+| 5 | 100 | +0.0739 | −0.3661 | +0.4728 |
+| 7 | 180 | −0.3781 | +0.1068 | −0.5497 |
+| 8 | 0 posterior | +0.2029 | +0.2042 | −0.9320 |
+
+Compare niveles y ciclos: 180 nmol/mol no conserva el mismo signo; destaca el cero posterior del ciclo 3. El CSV tiene `timestamp` **simulado**; aquí se usa orden, no tiempo real. Nivel y orden ascendente se confunden: los patrones orientan la investigación, pero no demuestran curvatura ni deriva histórica. Mantenga todos los requisitos de conformidad: una relación casi perfectamente lineal puede conservar una pendiente inaceptable, un intercepto importante o diferencias por punto fuera del límite.

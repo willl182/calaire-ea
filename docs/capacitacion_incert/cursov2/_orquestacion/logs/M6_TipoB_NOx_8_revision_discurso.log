@@ -1,0 +1,12 @@
+La revisión del discurso de `presentacion_SOL_M6_TipoB_NOx.md` está terminada. El PPTX se regeneró sin avisos y con 50 notas, una por diapositiva. El informe está en `_orquestacion/revision_discurso_M6_TipoB_NOx.md`.
+
+Lo que revisé y lo que cambié:
+
+- **Notas (a):** las 50 diapositivas tienen `::: notes`, con `**Discurso:**` como primera línea y `Fuente:` como última. Todos los discursos tienen entre 50 y 120 palabras. Una diapositiva ("Incertidumbre estándar combinada") tenía texto antes de `**Discurso:**`; lo reordené.
+- **Secuencia (b):** la hoja de ruta de 5 pasos sigue el orden del SOL, de modelo a síntesis, y ningún resultado aparece antes de su cálculo. Añadí frases puente entre conversiones y al presupuesto, y anuncié el paso uno (caso) y el paso cinco (fichas) donde faltaban.
+- **Números (d):** contrasté todos contra el SOL: u_i, p_i, 3.9167, u_c = 1.98, U = 4.0, W = 4.0 %, y los totales de APNA, 42i y T200. Solo encontré un error: en la comparativa de span, el discurso decía que T200 declara "menos de 0,5 %" FS. Corregido a "medio por ciento", que es lo que dice el SOL.
+- **Redacción (c):** revisé tildes y concordancias. No encontré errores que haya que corregir fuera de lo anterior.
+- **Texto visible (e):** ninguna diapositiva supera 45 palabras; la tabla más larga ronda las 39. El único `---` del cuerpo es el del frontmatter.
+- **Memoria:** la hoja `TipoB_NOx` existe en `memoria_calculo_M6.xlsx`, así que la mención en el discurso es válida.
+
+No hice commits ni toqué otros archivos. El único archivo nuevo es el informe.

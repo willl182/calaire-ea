@@ -20,8 +20,8 @@ Calibrador capaz de cambio rápido cero/span, distribuidor de bajo volumen, UUT,
 6. Mantener 5 min estable.
 7. Cambiar de 150 a 0; registrar mínimo 15 min.
 8. Repetir tres ciclos.
-9. Calcular `t10`, `t90` por interpolación y el primer instante en que el criterio `<1 nmol/mol en 5 min` permanece cumplido.
-10. Comparar con la espera usada en E02.
+9. Calcular `t10`, `t90` por interpolación y el primer instante en que se cumple el criterio de estabilidad de la regla única (`checklist_montaje_seguridad.md` §5).
+10. Fijar `t_estab` (mínimo 8 min, o el máximo observado si es mayor) y comparar con la espera usada en E02, que aplica la misma regla única (`checklist_montaje_seguridad.md` §5).
 
 **Tiempo:** 45–60 min; versión mínima un ciclo: 30 min.
 
@@ -56,7 +56,7 @@ A 180 s la lectura era `135.2`; sesgo frente a la meseta `−14.6 nmol/mol`: reg
 - Diferencia subida/bajada de `t90` ≤20 %.
 - Criterio de estabilidad cumplido en ≤10 min.
 - Sobreimpulso ≤2 % del nivel.
-- E02 debe usar una espera no menor que el máximo observado más verificación de estabilidad.
+- E02 aplica `t_estab` = máx(8 min, máximo observado en E11) más el criterio de estabilidad de la regla única (`checklist_montaje_seguridad.md` §5).
 
 ## Seguridad
 

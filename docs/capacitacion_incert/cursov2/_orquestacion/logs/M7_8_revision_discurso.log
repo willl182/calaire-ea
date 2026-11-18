@@ -1,0 +1,20 @@
+La revisión del discurso de `presentacion_SOL_M7.md` está terminada. Regeneré el PPTX sin avisos y el informe está en `_orquestacion/revision_discurso_M7.md`. No hice commits.
+
+**Qué comprobé:**
+- **Notas:** las 44 diapositivas `##` tienen `**Discurso:**` de 59 a 90 palabras y la línea `Fuente:` al final. La portada no tiene notas, como en M4, porque pandoc no las genera para el YAML.
+- **Números:** coinciden con `SOL_M7.md`. La hoja `M7_Presupuesto` a la que remite el discurso existe en `memoria_calculo_M7.xlsx`.
+- **Texto visible:** máximo 39 palabras. No hay separadores `---` entre diapositivas.
+
+**Lo que corregí en `presentacion_SOL_M7.md`:**
+1. **Orden:** la diapositiva "Alcance del resultado" iba antes de Welch–Satterthwaite y de la validación externa. Ahora el orden es Welch–Satterthwaite → validación → alcance → NOx, igual que el SOL y que la hoja de ruta.
+2. **Hoja de ruta:** el paso 5 no tenía diapositiva con su número. La de validación ahora dice "Paso 5 de la hoja de ruta: validación externa".
+3. **Paso 1:** el discurso de "Caso de estudio" anuncia que estamos en el paso uno.
+4. **Título del paso 6:** "rúbrica, definición y presupuesto" pasó a "rúbrica de evaluación".
+5. **Puentes:** reescribí las frases de unión que cambiaron con el nuevo orden.
+6. **Redacción:** "resto … por el signo de la covarianza" pasó a "resto …, porque la covarianza es negativa". "más-menos" pasó a "más o menos" en dos lugares.
+
+**Pendiente o a tu decisión:**
+- El deck usa punto decimal (0.41, 7.1 %), igual que el SOL y la serie. Cambiar a coma decimal de es-CO sería un cambio en toda la serie.
+- La portada no tiene discurso. Si lo necesitas, habría que agregar una diapositiva corta o incluirlo en la hoja de ruta.
+
+**PPTX:** 44 diapositivas y 43 notas. Las notas contienen "Discurso" en todos los casos.

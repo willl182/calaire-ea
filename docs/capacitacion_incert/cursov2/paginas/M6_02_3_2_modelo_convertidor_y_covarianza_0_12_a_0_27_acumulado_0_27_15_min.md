@@ -25,18 +25,19 @@ Antes de aplicarlo, verificar arquitectura y software: si instrumento ya corrige
 Coeficientes de sensibilidad:
 
 \[
-c_{NO_x}=1/\eta_c,\quad c_{NO}=-1/\eta_c,\quad
-c_{\eta}=-\frac{c_{NO_x}-c_{NO}}{\eta_c^2}.
+\frac{\partial c_{NO_2}}{\partial c_{NO_x}}=1/\eta_c,\quad
+\frac{\partial c_{NO_2}}{\partial c_{NO}}=-1/\eta_c,\quad
+\frac{\partial c_{NO_2}}{\partial\eta_c}=-\frac{c_{NO_x}-c_{NO}}{\eta_c^2}.
 \]
 
-Propagación:
+Propagación, suponiendo eficiencia independiente de los canales (si no, añadir sus términos cruzados):
 
 \[
 u^2(c_{NO_2})=\frac{u^2(c_{NO_x})+u^2(c_{NO})-2\operatorname{cov}(c_{NO_x},c_{NO})}{\eta_c^2}
 +\left(\frac{c_{NO_x}-c_{NO}}{\eta_c^2}\right)^2u^2(\eta_c).
 \]
 
-Covarianza positiva reduce varianza de diferencia porque coeficientes de canales tienen signos opuestos. No asumir independencia ni correlación sin evidencia.
+Covarianza positiva reduce varianza de diferencia por los signos opuestos. No asumir independencia ni correlación sin evidencia. EN 14211, E.3, incluye \(2u_{r,z}^2+2u_{r,lh}^2\) por ambas mediciones NO/NOₓ y \(u_{EC}^2\) por convertidor (PDF pp. físicas 66–68). Es otra formulación: no añadir de nuevo esas precisiones ni \(u_{EC}\) si ya se propagaron los mismos efectos mediante canales/covarianza y \(u(\eta_c)\). Lista completa de componentes: [handout NOx, «Qué estimar en un analizador NOx»](../handout/handout_no_nox.md).
 
 - **Eficiencia:** fracción de NO₂ convertida.
 - **Selectividad:** capacidad de evitar respuesta por HNO₃, HONO, PAN, NH₃ y otros NOy.

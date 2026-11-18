@@ -147,11 +147,68 @@ chk("quadratura coincide con calculo manual", abs(p3$u_c - u_manual) < 1e-12)
 chk("u_c EN 14625 lab = 4.3 +/- 0.1 nmol/mol", abs(p3$u_c - 4.3) < 0.1)
 chk("W = 7.1 +/- 0.3 %", abs(p3$W_pct - 7.1) < 0.3)
 
+# ---------------------------------------------------------------------------
+# CASO 4 — Analizador NOx Tipo B @ 100 nmol/mol — espejo de M4 (SOL_M6_TipoB_NOx.md)
+# FS=200, 7 filas, ci=1, gl=Inf. Tres SUPUESTO para auditoria (span, H2O, convertidor, certificado).
+# ---------------------------------------------------------------------------
+caso4 <- rbind(
+  fila("ruido RMS NOx",        "0.30 ppb RMS, normal",                            0.30, "normal_u"),
+  fila("deriva cero 24h NOx",  "spec <1 ppb/24h, rectangular",                    1.0,  "rectangular"),
+  fila("deriva span 24h NOx",  "SUPUESTO 1.5% lectura 24h (spec real 1%FS/semana)",1.5, "rectangular"),
+  fila("linealidad NOx",       "1% FS=2.0 ppb, rectangular",                      2.0,  "rectangular"),
+  fila("H2O SUPUESTO",         "0.60 ppb EN Anexo F, rectangular",                0.60, "rectangular"),
+  fila("convertidor SUPUESTO", "1.20 ppb EN informativo, rectangular",            1.20, "rectangular"),
+  fila("certificado SUPUESTO", "U=1.8 ppb k=2 SUPUESTO",                          1.8,  "normal_U_k2")
+)
+p4 <- presupuesto(caso4, y_nominal = 100)
+imprimir(p4, "Caso 4: analizador NOx @ 100 nmol/mol Tipo B (espejo M4, SOL_M6_TipoB)")
+
+# ---------------------------------------------------------------------------
+# CASOS 5-7 — Comparativa 3 fichas reales NOx FS200 @100 ppb (APNA-370 vs 42i vs T200)
+# Fuentes: APNA-370 Operation Manual (GZ9100497232L), p. física 104;
+# Thermo 42i Table1-1, Teledyne T200 SAL000046J Table2-1.
+# Certificado U=1.8 k=2 SUPUESTO comun para aislar aporte analizador.
+# ---------------------------------------------------------------------------
+caso5 <- rbind(
+  fila("APNA reproducibilidad 1%FS", "APNA ±1.0%FS=2.0 rectangular",     2.0, "rectangular"),
+  fila("APNA deriva cero 1%FS", "APNA ±1.0%FS/dia=2.0 rectangular, manual p.104",   2.0, "rectangular"),
+  fila("APNA deriva span 1%FS", "APNA ±1.0%FS/dia=2.0 rectangular",2.0, "rectangular"),
+  fila("APNA linealidad",       "APNA ±1.0%FS=2.0 rectangular",   2.0, "rectangular"),
+  fila("APNA certificado SUPUESTO","U=1.8 k=2 SUPUESTO",          1.8, "normal_U_k2")
+)
+p5 <- presupuesto(caso5, y_nominal=100); imprimir(p5, "Caso 5: APNA-370 NOx @100 FS200 (ficha real)")
+
+caso6 <- rbind(
+  fila("42i ruido 0.20ppb",     "42i 0.20 ppb RMS normal",        0.20, "normal_u"),
+  fila("42i deriva cero 0.40ppb","42i <0.40ppb/24h rectangular",   0.40, "rectangular"),
+  fila("42i deriva span 1%FS",  "42i ±1%FS=2.0 rectangular",       2.0, "rectangular"),
+  fila("42i linealidad",        "42i ±1%FS=2.0 rectangular",       2.0, "rectangular"),
+  fila("42i certificado SUPUESTO","U=1.8 k=2 SUPUESTO",            1.8, "normal_U_k2")
+)
+p6 <- presupuesto(caso6, y_nominal=100); imprimir(p6, "Caso 6: Thermo 42i NOx @100 FS200 (ficha real)")
+
+caso7 <- rbind(
+  fila("T200 ruido <0.1ppb",    "T200 <0.1 RMS normal",            0.10, "normal_u"),
+  fila("T200 deriva cero 0.5ppb","T200 <0.5ppb/24h rectangular",   0.5, "rectangular"),
+  fila("T200 deriva span 0.5%FS","T200 <0.5%FS=1.0 rectangular",   1.0, "rectangular"),
+  fila("T200 linealidad",       "T200 1%FS=2.0 rectangular",        2.0, "rectangular"),
+  fila("T200 certificado SUPUESTO","U=1.8 k=2 SUPUESTO",            1.8, "normal_U_k2")
+)
+p7 <- presupuesto(caso7, y_nominal=100); imprimir(p7, "Caso 7: Teledyne T200 NOx @100 FS200 (ficha real)")
+
+chk("APNA uc=2.479±0.02", abs(p5$u_c - 2.478575) < 0.02)
+chk("42i uc=1.89±0.02", abs(p6$u_c - 1.89) < 0.02)
+chk("T200 uc=1.60±0.02", abs(p7$u_c - 1.603) < 0.02)
+
 # exportar plantilla vacia + casos a CSV (base del xlsx posterior)
 dir_out <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1]))
 if (is.na(dir_out) || dir_out == "") dir_out <- "."
 write.csv(rbind(cbind(caso = "analizador_M4", caso1),
                 cbind(caso = "patron_M7", caso2),
-                cbind(caso = "en14625_lab_selftest", caso3)),
+                cbind(caso = "en14625_lab_selftest", caso3),
+                cbind(caso = "analizador_NOx_TipoB", caso4),
+                cbind(caso = "APNA-370_ficha", caso5),
+                cbind(caso = "Thermo42i_ficha", caso6),
+                cbind(caso = "T200_ficha", caso7)),
           file.path(dir_out, "plantilla_presupuesto_casos.csv"), row.names = FALSE)
 cat("Escrito: plantilla_presupuesto_casos.csv\n")

@@ -1,0 +1,16 @@
+La revisión del discurso de `presentacion_SOL_M6.md` está terminada. Cumple las cinco comprobaciones, el PPTX se regeneró sin avisos y el informe quedó en `_orquestacion/revision_discurso_M6.md`. No hice commits.
+
+**Lo que más cambió**
+- **Orden:** la diapositiva «Síntesis» estaba antes del Paso 6. La moví después de «Control documental de equipos» para que cierre la cadena completa, como pide el brief.
+- **Texto visible:** «Hoja de ruta» pasó de 51 a 39 palabras y «Síntesis» de 59 a 45 o menos. Ambas quedan dentro del límite de 45.
+- **Anuncios de bloque:** el discurso del control documental ahora dice que seguimos en el paso seis.
+- **Redacción hablada:** quité «sobreleer», «sub c» y «rho» en voz alta, y corregí «más o menos 1,03093» a «1,03093 y menos 1,03093». También reformulé «correlación justificada», que se presentaba como ya justificada.
+- **Fuente:** el Propósito citaba §§1–6 y ahora cita §§1–8, igual que la hoja de ruta.
+
+**Verificación**
+- Los 33 discursos de contenido tienen entre 69 y 92 palabras y cada uno termina con su línea Fuente.
+- Revisé todos los números del discurso contra `modulos/soluciones/SOL_M6.md`: pendientes GPT, residencias, caso diferencial, varianzas, Anexo F, F.15 y G.4. Todos coinciden.
+- No hay separadores `---` fuera del YAML.
+- PPTX: 34 diapositivas y 33 notas de diapositiva.
+
+**Limitación:** la portada sale del YAML y pandoc no admite notas en ella, así que no tiene discurso. Para tenerlo habría que añadir una diapositiva inicial, lo que cambia la estructura; no lo hice.

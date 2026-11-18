@@ -1,0 +1,15 @@
+La revisión de `presentacion_SOL_M5.md` está terminada. El PPTX regenerado no da avisos, las 49 notas tienen **Discurso** y **Fuente**, y el informe está en `_orquestacion/revision_discurso_M5.md`. No hice commits.
+
+**Qué comprobé**
+- **Discurso:** cada diapositiva de contenido tiene entre 60 y 85 palabras, con **Discurso:** primero y **Fuente** al final.
+- **Texto visible:** todas las diapositivas tienen 45 palabras o menos. La Síntesis tenía 52 y la recorté a 43 sin cambiar cifras.
+- **Números:** las 84 cifras distintas del discurso aparecen en `modulos/soluciones/SOL_M5.md`. Revisé además por contenido las cifras clave.
+
+**Cambios**
+1. **Orden:** las dos diapositivas de criterios de conformidad estaban después de un ejemplo que ya aplicaba el límite de 1.5. Las moví antes del Paso 1, como indica la solución ("fijado antes del análisis").
+2. **Puentes:** añadí una frase puente entre los criterios y el Paso 1, y una mención a los criterios en la hoja de ruta.
+3. **Redacción:** aclaré la frase sobre el nivel 180 y el orden de medición en "El extremo alto". Cambié "Gracias; esa es…" por dos oraciones en el cierre.
+
+**Pendientes**
+- **Portada sin notas:** pandoc genera la portada desde el YAML y no admite notas en ella. Si se exige discurso también ahí, hay que añadir una diapositiva con notas.
+- **Separador decimal:** usé el punto decimal, como la solución. En es-CO la convención sería la coma; no lo cambié para no desalinear las cifras con SOL_M5.

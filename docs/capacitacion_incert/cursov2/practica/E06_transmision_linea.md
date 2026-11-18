@@ -63,7 +63,8 @@ Para lectura observada 120.0: `c_corr=120/0.99033=121.17 nmol/mol`; contribució
 
 ## Criterios de aceptación
 
-- Objetivo operativo: `T≥0.99` y pérdida ≤1.0 %; si el procedimiento local exige otro límite, usarlo predefinido.
+- Meta operativa propuesta: `T≥0.99` (pérdida ≤1.0 %). Debe acordarse y registrarse (fecha, responsable) **antes de medir**; si el procedimiento local exige otro límite, usar ese, predefinido.
+- Si E06 (P2) no está disponible al cerrar E15 en P1, E15 usa un término de transmisión **documental**, identificado explícitamente como tal (no como medición propia).
 - Diferencia entre `T` de 50 y 150 nmol/mol ≤0.5 % relativo.
 - Sin aumento de cero >0.5 nmol/mol tras la exposición.
 - Si la pérdida es estable pero significativa, corregir y presupuestar; si es variable o dependiente del tiempo, reemplazar línea/filtro.

@@ -1,0 +1,36 @@
+<button class="tema" type="button" aria-label="Cambiar tema">◐ Tema</button>
+<div class="zoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+<script>
+(function () {
+  // ampliar capturas al hacer clic
+  var zoom = document.querySelector('.zoom'), zimg = zoom.querySelector('img');
+  document.querySelectorAll('main p > img').forEach(function (img) {
+    img.addEventListener('click', function () { zimg.src = img.src; zimg.alt = img.alt; zoom.classList.add('on'); });
+  });
+  zoom.addEventListener('click', function () { zoom.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom.classList.remove('on'); });
+
+  // tema claro/oscuro
+  var raiz = document.documentElement;
+  try { var t = localStorage.getItem('tema'); if (t) raiz.dataset.theme = t; } catch (e) {}
+  document.querySelector('.tema').addEventListener('click', function () {
+    var oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark';
+    try { localStorage.setItem('tema', raiz.dataset.theme); } catch (e) {}
+  });
+
+  // resaltar la sección visible en el índice
+  var enlaces = {};
+  document.querySelectorAll('#TOC a').forEach(function (a) { enlaces[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && enlaces[e.target.id]) {
+        document.querySelectorAll('#TOC a.activo').forEach(function (a) { a.classList.remove('activo'); });
+        enlaces[e.target.id].classList.add('activo');
+      }
+    });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  document.querySelectorAll('main h2[id], main h3[id], main section[id]').forEach(function (h) { obs.observe(h); });
+})();
+</script>

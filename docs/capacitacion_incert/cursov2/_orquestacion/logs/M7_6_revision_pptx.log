@@ -1,0 +1,11 @@
+Revisión de redacción de `presentacion_SOL_M7.md` terminada. El PPTX se generó sin avisos de pandoc y tiene 42 diapositivas (41 de contenido más la portada).
+
+- **Cifras:** coinciden con `modulos/soluciones/SOL_M7.md` en todos los puntos que comprobé: parámetros, términos de la varianza, `u_c`, `U`, el reporte (100.1 ± 1.2), E02, E08, límites de QC y la rúbrica.
+- **Cambios en el Markdown:**
+  - La diapositiva "Declaración conforme a GUM §7" tenía unas 53 palabras; la reduje a unas 35.
+  - En las dos diapositivas de QC, "el límite mayor" pasó a "lo que resulte mayor".
+  - En E08, "aun" pasó a "incluso".
+  - Una nota de QC de ozono quedó más concisa.
+- **Sin cambios:** tildes y ortografía, terminología, decimales con punto (como en SOL_M7), notas con Fuente en las 41 diapositivas de contenido, y ausencia de separadores `---` (solo quedan los dos delimitadores YAML). No hay tablas, así que el límite de filas no aplica.
+- **Informe:** `_orquestacion/revision_redaccion_M7.md`.
+- **Git:** no hice commits. Los únicos archivos que toqué son `presentacion_SOL_M7.md`, `presentacion_SOL_M7.pptx` y el informe.

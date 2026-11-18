@@ -1,0 +1,16 @@
+Revisión de redacción de `presentacion_SOL_M6.md` terminada. El PPTX se regeneró sin avisos de pandoc y tiene 34 diapositivas (portada más 33 de contenido).
+
+**Cambios principales**
+- **Números:** todos coinciden con `modulos/soluciones/SOL_M6.md`. No cambié ninguna cifra.
+- **Estructura:** un párrafo colocado después de una tabla hacía que pandoc creara una diapositiva sin título. Lo moví antes de la tabla. Dividí "Limitaciones y cautelas" (46 palabras) en dos diapositivas.
+- **LaTeX:** `NOₓ` dentro de `$…$` pasó a `\mathrm{NO_x}`, y `\operatorname{cov}` a `\mathrm{cov}`.
+- **Terminología:** "gas de calibración", "reemplaza", "por defecto" y "realmente instalado" siguen la fuente. Añadí unidades a la tabla de rectas y alineé los encabezados de la tabla de residencia.
+- **Redacción:** ajusté varias frases para hacerlas más claras y concisas. El detalle está en el informe.
+
+Todas las diapositivas tienen `::: notes` con `Fuente:`, no hay separadores `---` en el cuerpo y ninguna diapositiva supera 45 palabras.
+
+**Pendiente para decisión tuya**
+1. **Riesgos D4/D6 no incluidos.** El brief pide ponerlos en una diapositiva de limitaciones, pero no aparecen en `SOL_M6.md`. Los dejé fuera para mantener la consistencia con esa fuente. Si los quieres, hay que citar `datasets/dataset_nox_metadata.md`.
+2. **Número de diapositivas.** El brief pide ~25–30 y el deck tiene 34. Reducirlo implicaría fusionar diapositivas y subir la densidad.
+
+No hice commits ni toqué archivos fuera de los indicados. El informe de cambios está en `_orquestacion/revision_redaccion_M6.md`.

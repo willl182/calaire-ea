@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Solución M5 — Verificación multipunto, deriva y conformidad</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Solución M5 — Verificación multipunto, deriva y
+conformidad</h1>
+</header>
+<h1
+id="solución-m5-verificación-multipunto-deriva-y-conformidad">Solución
+M5 — Verificación multipunto, deriva y conformidad</h1>
+<h2 id="enunciado-resumido">1. Enunciado resumido</h2>
+<p>A partir de los tres ciclos del archivo
+<code>dataset_verificacion_multipunto.csv</code> se debe:</p>
+<ol type="1">
+<li>conservar <code>lectura_ref</code> y corregirla con el certificado
+mediante (X=(-b)/m), con (m=1.003) y (b=-0.4 );</li>
+<li>calcular en cada fila (d=-X);</li>
+<li>ajustar, <strong>con ceros y niveles</strong>, una regresión
+<code>lectura_uut = intercepto + pendiente × X</code> por ciclo; la
+regresión global se conserva solo como diagnóstico opcional del
+instructor;</li>
+<li>examinar pendientes, interceptos, residuos, diferencias entre ceros
+y cambios entre ciclos;</li>
+<li>aplicar todos los criterios fijados y emitir una decisión razonada
+antes de proponer cualquier ajuste;</li>
+<li>completar matriz de cobertura para residuos, variación entre ciclos,
+certificado y ceros pre/post.</li>
+</ol>
+<h2 id="enunciado-del-ejercicio">2. Enunciado del ejercicio</h2>
+<p>Trabajar con <code>dataset_verificacion_multipunto.csv</code>. El
+archivo contiene tres ciclos de verificación; cada ciclo incluye cero
+previo, seis niveles cercanos a 20, 40, 70, 100, 140 y 180 ppb, y cero
+posterior. Las columnas relevantes son <code>ciclo</code>,
+<code>punto</code>, <code>nivel_nominal</code>,
+<code>lectura_ref</code>, <code>lectura_uut</code>,
+<code>T_celda_K</code>, <code>P_celda_kPa</code> y
+<code>flujo_L_min</code>.</p>
+<p>El certificado simulado de la referencia establece:</p>
+<ul>
+<li>pendiente (m=1.003);</li>
+<li>intercepto (b=-0.4 );</li>
+<li>corrección (X=(-b)/m);</li>
+<li>incertidumbre expandida (U(X)=0.5 +0.01X), con (k=2).</li>
+</ul>
+<p>Conserven <code>lectura_ref</code>, creen una columna para (X),
+calculen en cada fila (d=-X), y ajusten por ciclo
+<code>lectura_uut = intercepto + pendiente × X</code> usando ceros y
+niveles. Calculen residuos, pendiente, intercepto, residuo máximo, cero
+previo y cero posterior. No calculen diferencias porcentuales para
+(X ).</p>
+<p>Apliquen el siguiente <strong>criterio de conformidad, fijado antes
+del análisis</strong>:</p>
+<ul>
+<li>para cada punto con (X ): (|d| );</li>
+<li>para cada punto con (X&gt;50 ): (|100d/X|%);</li>
+<li>pendiente de cada ciclo entre 0.97 y 1.03;</li>
+<li>intercepto de cada ciclo entre −3 y +3 ppb;</li>
+<li>desviación estándar de las tres pendientes menor que 0.0075;</li>
+<li>desviación estándar de los tres interceptos menor que 1.00 ppb.</li>
+</ul>
+<p>No construyan un presupuesto completo.</p>
+<h3 id="matriz-de-cobertura-solicitada">Matriz de cobertura
+solicitada</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Fuente que puede cuantificar</th>
+<th>Qué cubre</th>
+<th>Qué no cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Residuos dentro de ciclo</td>
+<td>Regresión</td>
+<td>Dispersión/falta de ajuste local</td>
+<td>Patrón, largo plazo</td>
+</tr>
+<tr>
+<td>Variación entre ciclos</td>
+<td>Tres ciclos</td>
+<td>Estabilidad corta</td>
+<td>Deriva entre meses</td>
+</tr>
+<tr>
+<td>Certificado</td>
+<td>Calibración superior</td>
+<td>Valor de referencia declarado</td>
+<td>Montaje local si no está incluido</td>
+</tr>
+<tr>
+<td>Ceros pre/post</td>
+<td>Verificación</td>
+<td>Cambio aditivo corto</td>
+<td>Pendiente o interferencias</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Los límites reproducen con finalidad formativa P1016Y93 §4.4.1 y App.
+A. Para un uso real, el sistema de calidad debe definir la regla de
+decisión y el tratamiento del riesgo.</p>
+</blockquote>
+<h2 id="guía-paso-a-paso">3. Guía paso a paso</h2>
+<h3 id="paso-1.-corregir-la-lectura-de-referencia">Paso 1. Corregir la
+lectura de referencia</h3>
+<p>La ecuación correcta del certificado es:</p>
+<p>[ X= = =. ]</p>
+<p>No se multiplica <code>lectura_ref</code> por la pendiente ni se suma
+el intercepto después de dividir. Tampoco se reemplaza la columna
+original.</p>
+<p>Ejemplo, ciclo 1, nivel nominal 20 ppb:</p>
+<p>[ X==20.069791 , ]</p>
+<p>[ d=20.44-20.069791=+0.370209 . ]</p>
+<p>Como (X ), se usa el límite absoluto:</p>
+<p>[ |d|=0.370209  . ]</p>
+<p>Ejemplo para un nivel alto, ciclo 1, nominal 180 ppb:</p>
+<p>[ X==179.441675 , ]</p>
+<p>[ d=178.08-179.441675=-1.361675 , ]</p>
+<p>[ || =|| =0.758840%%. ]</p>
+<p>La incertidumbre expandida del certificado se puede calcular, por
+ejemplo en el primer caso, como</p>
+<p>[ U(X)=0.5+0.01(20.069791)=0.700698 ,k=2, ]</p>
+<p>pero el enunciado establece una regla binaria: esta incertidumbre
+<strong>no se suma a los límites</strong>.</p>
+<h3 id="paso-2.-valores-corregidos-y-diferencias">Paso 2. Valores
+corregidos y diferencias</h3>
+<p>Los resultados siguientes se muestran redondeados; la evaluación se
+hizo sin redondeo previo.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Ciclo</th>
+<th style="text-align: left;">Punto</th>
+<th style="text-align: right;">Nominal (ppb)</th>
+<th style="text-align: right;">(X) (ppb)</th>
+<th style="text-align: right;">UUT (ppb)</th>
+<th style="text-align: right;">(d=UUT-X) (ppb)</th>
+<th style="text-align: left;">Resultado aplicable</th>
+<th style="text-align: center;">Cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">cero_pre</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1296</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">+0.4304</td>
+<td style="text-align: left;">abs(d) = 0.4304 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20.0698</td>
+<td style="text-align: right;">20.44</td>
+<td style="text-align: right;">+0.3702</td>
+<td style="text-align: left;">abs(d) = 0.3702 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">39.9103</td>
+<td style="text-align: right;">40.27</td>
+<td style="text-align: right;">+0.3597</td>
+<td style="text-align: left;">abs(d) = 0.3597 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70.4487</td>
+<td style="text-align: right;">69.99</td>
+<td style="text-align: right;">−0.4587</td>
+<td style="text-align: left;">0.6510 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99.8903</td>
+<td style="text-align: right;">99.68</td>
+<td style="text-align: right;">−0.2103</td>
+<td style="text-align: left;">0.2106 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">139.2024</td>
+<td style="text-align: right;">139.20</td>
+<td style="text-align: right;">−0.0024</td>
+<td style="text-align: left;">0.0017 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">179.4417</td>
+<td style="text-align: right;">178.08</td>
+<td style="text-align: right;">−1.3617</td>
+<td style="text-align: left;">0.7588 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">cero_post</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.2692</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">+0.7992</td>
+<td style="text-align: left;">abs(d) = 0.7992 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">cero_pre</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.2094</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">+0.0906</td>
+<td style="text-align: left;">abs(d) = 0.0906 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20.0897</td>
+<td style="text-align: right;">20.09</td>
+<td style="text-align: right;">+0.0003</td>
+<td style="text-align: left;">abs(d) = 0.0003 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40.0399</td>
+<td style="text-align: right;">39.81</td>
+<td style="text-align: right;">−0.2299</td>
+<td style="text-align: left;">abs(d) = 0.2299 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">69.8006</td>
+<td style="text-align: right;">70.41</td>
+<td style="text-align: right;">+0.6094</td>
+<td style="text-align: left;">0.8731 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100.2493</td>
+<td style="text-align: right;">99.68</td>
+<td style="text-align: right;">−0.5693</td>
+<td style="text-align: left;">0.5678 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">140.3789</td>
+<td style="text-align: right;">139.89</td>
+<td style="text-align: right;">−0.4889</td>
+<td style="text-align: left;">0.3482 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">179.7109</td>
+<td style="text-align: right;">179.29</td>
+<td style="text-align: right;">−0.4209</td>
+<td style="text-align: left;">0.2342 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">cero_post</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0598</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">+0.4102</td>
+<td style="text-align: left;">abs(d) = 0.4102 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">cero_pre</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.1097</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">+1.1297</td>
+<td style="text-align: left;">abs(d) = 1.1297 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19.8106</td>
+<td style="text-align: right;">20.57</td>
+<td style="text-align: right;">+0.7594</td>
+<td style="text-align: left;">abs(d) = 0.7594 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40.2592</td>
+<td style="text-align: right;">41.12</td>
+<td style="text-align: right;">+0.8608</td>
+<td style="text-align: left;">abs(d) = 0.8608 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">69.6909</td>
+<td style="text-align: right;">70.30</td>
+<td style="text-align: right;">+0.6091</td>
+<td style="text-align: left;">0.8740 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99.6810</td>
+<td style="text-align: right;">100.31</td>
+<td style="text-align: right;">+0.6290</td>
+<td style="text-align: left;">0.6311 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">139.8405</td>
+<td style="text-align: right;">139.88</td>
+<td style="text-align: right;">+0.0395</td>
+<td style="text-align: left;">0.0283 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">nivel</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">180.2193</td>
+<td style="text-align: right;">179.26</td>
+<td style="text-align: right;">−0.9593</td>
+<td style="text-align: left;">0.5323 %</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">cero_post</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.4686</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">−0.0786</td>
+<td style="text-align: left;">abs(d) = 0.0786 ppb ≤ 1.5 ppb</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+</tbody>
+</table>
+<p>No se calcula una diferencia porcentual para los puntos de cero.
+Aunque la corrección produce valores de (X) pequeños que no son
+exactamente cero, esos puntos pertenecen al intervalo (X ) y se evalúan
+en ppb.</p>
+<p>Máximas diferencias absolutas, considerando ceros y niveles:</p>
+<ul>
+<li>ciclo 1: (|d|=1.361675 ), nivel 180;</li>
+<li>ciclo 2: (|d|=0.609402 ), nivel 70;</li>
+<li>ciclo 3: (|d|=1.129671 ), cero previo.</li>
+</ul>
+<p>Para la comprobación por puntos, el máximo bajo (X) es
+(1.129671 &lt;1.5 ). Para (X&gt;50), el máximo es
+(0.873963%&lt;3.1%).</p>
+<h3 id="paso-3.-regresión-por-ciclo-usando-ceros-y-niveles">Paso 3.
+Regresión por ciclo, usando ceros y niveles</h3>
+<p>En cada ciclo se ajustan las ocho observaciones:</p>
+<p>[ I_{UUT,i}=b_j+m_jX_i+e_i, e_i=I_{UUT,i}-(b_j+m_jX_i). ]</p>
+<p>Resultados:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Ciclo</th>
+<th style="text-align: right;">Pendiente (m_j)</th>
+<th style="text-align: right;">Intercepto (b_j) (ppb)</th>
+<th style="text-align: right;">(s_{res}) (ppb)</th>
+<th style="text-align: right;">Máx. abs(e) (ppb)</th>
+<th style="text-align: left;">Punto de máx. abs(e)</th>
+<th style="text-align: left;">Máx. abs(d) (ppb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.991209</td>
+<td style="text-align: right;">+0.593923</td>
+<td style="text-align: right;">0.368146</td>
+<td style="text-align: right;">0.627464</td>
+<td style="text-align: left;">nivel 140</td>
+<td style="text-align: left;">1.361675</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.995917</td>
+<td style="text-align: right;">+0.206211</td>
+<td style="text-align: right;">0.360195</td>
+<td style="text-align: right;">0.688215</td>
+<td style="text-align: left;">nivel 70</td>
+<td style="text-align: left;">0.609402</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.992973</td>
+<td style="text-align: right;">+0.856651</td>
+<td style="text-align: right;">0.522569</td>
+<td style="text-align: right;">0.931952</td>
+<td style="text-align: left;">cero posterior</td>
+<td style="text-align: left;">1.129671</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo explícito del residuo máximo del ciclo 1:</p>
+<p>[ I_{UUT}=0.593922529+0.991208632(139.202392822) =138.572535881 ,
+]</p>
+<p>[ e=139.20-138.572535881=+0.627464119 . ]</p>
+<p>Ejemplo del residuo máximo del ciclo 3:</p>
+<p>[ I_{UUT}=0.856650509+0.992973448(0.468594217) =1.321952125 , ]</p>
+<p>[ e=0.39-1.321952125=-0.931952125 . ]</p>
+<p>Residuos por ciclo:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Nominal (ppb)</th>
+<th style="text-align: right;">Ciclo 1 (ppb)</th>
+<th style="text-align: right;">Ciclo 2 (ppb)</th>
+<th style="text-align: right;">Ciclo 3 (ppb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">cero previo</td>
+<td style="text-align: right;">−0.1624</td>
+<td style="text-align: right;">−0.1147</td>
+<td style="text-align: right;">+0.2723</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">−0.0473</td>
+<td style="text-align: right;">−0.1239</td>
+<td style="text-align: right;">+0.0420</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">+0.1167</td>
+<td style="text-align: right;">−0.2726</td>
+<td style="text-align: right;">+0.2870</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">−0.4332</td>
+<td style="text-align: right;">+0.6882</td>
+<td style="text-align: right;">+0.2421</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">+0.0739</td>
+<td style="text-align: right;">−0.3661</td>
+<td style="text-align: right;">+0.4728</td>
+</tr>
+<tr>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">+0.6275</td>
+<td style="text-align: right;">−0.1219</td>
+<td style="text-align: right;">+0.1655</td>
+</tr>
+<tr>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">−0.3781</td>
+<td style="text-align: right;">+0.1068</td>
+<td style="text-align: right;">−0.5497</td>
+</tr>
+<tr>
+<td style="text-align: right;">cero posterior</td>
+<td style="text-align: right;">+0.2029</td>
+<td style="text-align: right;">+0.2042</td>
+<td style="text-align: right;">−0.9320</td>
+</tr>
+</tbody>
+</table>
+<p>Las tres pendientes cumplen (0.97m_j), y los tres interceptos cumplen
+(-3b_j+3 ).</p>
+<h4
+id="cálculo-explícito-de-la-predicción-y-el-residuo-en-cada-ciclo">Cálculo
+explícito de la predicción y el residuo en cada ciclo</h4>
+<p>Para cualquier fila, una vez obtenidos los coeficientes del ciclo, se
+calcula primero la lectura predicha y después el residuo:</p>
+<p>[ I_{UUT}=b_j+m_jX, e=I_{UUT}-I_{UUT}. ]</p>
+<p>Por ejemplo, para el ciclo 2 y el nivel nominal de 70 ppb:</p>
+<p>[ I_{UUT}=0.206210533+0.995916599(69.800598)=69.721785 , ]</p>
+<p>[ e=70.41-I_{UUT}=+0.688215 . ]</p>
+<p>El residuo no es la diferencia de conformidad (d=I_{UUT}-X): el
+primero mide la distancia a la recta ajustada y el segundo el sesgo
+frente al valor de referencia corregido.</p>
+<h4
+id="comprobación-explícita-de-la-dispersión-entre-ciclos">Comprobación
+explícita de la dispersión entre ciclos</h4>
+<p>La desviación estándar informada es muestral, por lo que se divide
+entre (n-1=2). Para las pendientes:</p>
+<p>[ s_m= =0.002378&lt;0.0075. ]</p>
+<p>Para los interceptos:</p>
+<p>[ s_b= =0.327215 &lt;1.00 . ]</p>
+<p>Estas comprobaciones usan los coeficientes sin redondear; los valores
+mostrados solo sirven para reproducir el cálculo aproximadamente.</p>
+<h4 id="cálculo-explícito-de-la-desviación-estándar-residual">Cálculo
+explícito de la desviación estándar residual</h4>
+<p>Para cada ciclo, la desviación estándar residual se calcula como</p>
+<p>[ s_{res,j}=, ]</p>
+<p>porque se estiman dos parámetros (pendiente e intercepto). Así se
+obtienen:</p>
+<ul>
+<li>ciclo 1: (s_{res,1}=0.368146 );</li>
+<li>ciclo 2: (s_{res,2}=0.360195 );</li>
+<li>ciclo 3: (s_{res,3}=0.522569 ).</li>
+</ul>
+<p>Por ejemplo, para el ciclo 1, la suma de cuadrados de los ocho
+residuos es aproximadamente (6(0.368146)<sup>2=0.813? </sup>2), y por
+tanto (s_{res,1}==0.368146 ). Esta dispersión describe el ajuste dentro
+de cada ciclo; no es un criterio de conformidad fijado en el
+ejercicio.</p>
+<h3 id="paso-4.-diagnóstico-opcional-regresión-global">Paso 4.
+Diagnóstico opcional: regresión global</h3>
+<p>Como diagnóstico complementario no exigido en el entregable, pueden
+reunirse las 24 observaciones, sin sustituir las regresiones por
+ciclo:</p>
+<p>[ I_{UUT}=0.552141+0.993370X. ]</p>
+<p>Resultados globales:</p>
+<ul>
+<li>pendiente: (0.993370);</li>
+<li>intercepto: (+0.552141 );</li>
+<li>desviación estándar residual: (0.453232 );</li>
+<li>residuo de mayor magnitud: (0.737749 ).</li>
+</ul>
+<p>Los residuos globales medios por nivel nominal son:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Nominal (ppb)</th>
+<th style="text-align: right;">Residuo global medio (ppb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.0880</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">−0.0430</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">+0.0437</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">+0.1651</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">+0.0602</td>
+</tr>
+<tr>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">+0.2241</td>
+</tr>
+<tr>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">−0.2742</td>
+</tr>
+</tbody>
+</table>
+<p>El cambio a residuo medio negativo en 180 ppb, después de valores
+medios positivos entre 40 y 140 ppb, muestra una <strong>falta de ajuste
+lineal leve en el extremo alto</strong>. No basta para atribuir una
+causa por sí sola, pero sí justifica vigilar la respuesta de nivel alto
+y revisar el montaje y la estabilización antes de intervenir el
+equipo.</p>
+<h3 id="paso-5.-estabilidad-y-deriva-entre-ciclos">Paso 5. Estabilidad y
+deriva entre ciclos</h3>
+<p>Se usa la desviación estándar muestral.</p>
+<p>Promedio de pendientes:</p>
+<p>[ m= =0.993366226. ]</p>
+<p>Dispersión de pendientes:</p>
+<p>[ s_m= =0.002378&lt;0.0075. ]</p>
+<p>Promedio de interceptos:</p>
+<p>[ b= =0.552261190 . ]</p>
+<p>Dispersión de interceptos:</p>
+<p>[ s_b= =0.327215 &lt;1.00 . ]</p>
+<p>Cambios observados de un ciclo al siguiente:</p>
+<ul>
+<li>pendiente: (m_2-m_1=+0.004708); (m_3-m_2=-0.002943);</li>
+<li>intercepto: (b_2-b_1=-0.387712 ); (b_3-b_2=+0.650440 ).</li>
+</ul>
+<p>No hay una secuencia monotónica limpia en los coeficientes estimados.
+La deriva pequeña queda parcialmente enmascarada por el ruido, la
+distribución de puntos y la falta de ajuste lineal de nivel alto. Por
+eso, tres ciclos permiten comprobar estabilidad durante esta
+verificación, pero no estimar con firmeza una deriva histórica.</p>
+<p>Ceros observados del UUT:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Ciclo</th>
+<th style="text-align: right;">Cero previo (ppb)</th>
+<th style="text-align: right;">Cero posterior (ppb)</th>
+<th style="text-align: right;">Posterior − previo (ppb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">−0.03</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">+0.17</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">−0.63</td>
+</tr>
+</tbody>
+</table>
+<p>El cambio de −0.63 ppb del ciclo 3 es el mayor indicio de variación
+dentro de un ciclo. No es un requisito de rechazo adicional porque el
+ejercicio no fijó un límite para este cambio, pero obliga a revisar
+estabilidad, aire cero, fugas, tiempos y condiciones del montaje antes
+de ajustar.</p>
+<h3 id="paso-6.-contraste-con-los-efectos-inyectados">Paso 6. Contraste
+con los efectos inyectados</h3>
+<p>Los metadatos indican que el conjunto sintético contiene:</p>
+<ul>
+<li>UUT base con pendiente 0.9950 y offset +0.30 ppb;</li>
+<li>deriva de cero de +0.15 ppb por ciclo;</li>
+<li>deriva de pendiente de +0.0008 por ciclo;</li>
+<li>curvatura de (-1.85<sup>{-5} </sup>{-1}), aproximadamente −0.6 ppb a
+180 ppb;</li>
+<li>ruido de 0.25 ppb RMS y componente proporcional de 0.15 %.</li>
+</ul>
+<p>El ajuste global recupera razonablemente la escala central: pendiente
+0.993370, cercana a 0.9950, e intercepto +0.552 ppb, del mismo orden que
+el offset base más la evolución simulada del cero. Las pendientes por
+ciclo no aumentan de forma monotónica pese a la deriva inyectada de
++0.0008/ciclo; esto ilustra que una deriva pequeña no necesariamente se
+reconoce directamente en solo tres estimaciones ruidosas.</p>
+<p>La señal más coherente con la curvatura inyectada está en el extremo
+alto: el residuo global medio a 180 ppb es −0.274 ppb y los ciclos 1 y 3
+presentan diferencias de −1.362 y −0.959 ppb en ese nivel. El efecto
+teórico de curvatura a 180 ppb es</p>
+<p>[ -1.85<sup>{-5}(180)</sup>2=-0.5994 , ]</p>
+<p>compatible en signo y orden de magnitud con la falta de ajuste
+observada, aunque el ruido impide recuperar exactamente ese valor en
+cada ciclo. El contraste se usa para explicar el diseño del ejercicio,
+no para afirmar que esos efectos podrían identificarse de manera única a
+partir de estos datos.</p>
+<h3 id="paso-7.-matriz-de-cobertura">Paso 7. Matriz de cobertura</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Fuente que cuantifica</th>
+<th>Qué cubre</th>
+<th>Qué no cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Residuos dentro de ciclo</td>
+<td>Regresión OLS por ciclo</td>
+<td>Dispersión y falta de ajuste local bajo puntos/condiciones
+ensayados</td>
+<td>Incertidumbre del patrón, estabilidad de meses, montaje futuro</td>
+</tr>
+<tr>
+<td>Variación entre ciclos</td>
+<td>Tres ciclos independientes</td>
+<td>Estabilidad corta durante verificación</td>
+<td>Deriva histórica entre meses, otros operadores/equipos</td>
+</tr>
+<tr>
+<td>Certificado</td>
+<td>Calibración superior</td>
+<td>Valor corregido de referencia y (U(X)) declarada</td>
+<td>Pérdidas o montaje local salvo declaración explícita</td>
+</tr>
+<tr>
+<td>Ceros pre/post</td>
+<td>Verificación actual</td>
+<td>Cambio aditivo corto y estabilidad de cero dentro de ciclo</td>
+<td>Pendiente, interferencias, deriva histórica completa</td>
+</tr>
+</tbody>
+</table>
+<p>Matriz no autoriza sumar cuatro cifras como independientes. Residual,
+repetibilidad y precisión intermedia pueden solaparse. Incertidumbre del
+patrón no queda incluida automáticamente en OLS.</p>
+<p><strong>Límite de interpretación:</strong> la matriz describe la
+cobertura de la evidencia del ejercicio; no convierte automáticamente
+cada componente en una contribución independiente de incertidumbre ni
+demuestra trazabilidad completa del resultado.</p>
+<h3 id="paso-8.-conformidad-razonada">Paso 8. Conformidad razonada</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Requisito</th>
+<th style="text-align: left;">Resultado observado</th>
+<th style="text-align: center;">Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Para cada punto con (X): (</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: center;">) ppb</td>
+</tr>
+<tr>
+<td style="text-align: left;">Para cada punto con (X&gt;50): (</td>
+<td style="text-align: left;">100d/X</td>
+<td style="text-align: center;">%)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pendiente de cada ciclo entre 0.97 y
+1.03</td>
+<td style="text-align: left;">0.991209; 0.995917; 0.992973</td>
+<td style="text-align: center;">Cumple</td>
+</tr>
+<tr>
+<td style="text-align: left;">Intercepto de cada ciclo entre −3 y +3
+ppb</td>
+<td style="text-align: left;">+0.593923; +0.206211; +0.856651 ppb</td>
+<td style="text-align: center;">Cumple</td>
+</tr>
+<tr>
+<td style="text-align: left;">(s) de pendientes menor que 0.0075</td>
+<td style="text-align: left;">0.002378</td>
+<td style="text-align: center;">Cumple</td>
+</tr>
+<tr>
+<td style="text-align: left;">(s) de interceptos menor que 1.00 ppb</td>
+<td style="text-align: left;">0.327215 ppb</td>
+<td style="text-align: center;">Cumple</td>
+</tr>
+</tbody>
+</table>
+<h2 id="código-r-reproducible-usado">3. Código R reproducible usado</h2>
+<p>Ejecutar desde la raíz de
+<code>docs/capacitacion_incert/cursov2</code> o adaptar
+<code>archivo</code> a una ruta absoluta:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>archivo <span class="ot">&lt;-</span> <span class="st">&quot;datasets/dataset_verificacion_multipunto.csv&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(archivo, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m_cert <span class="ot">&lt;-</span> <span class="fl">1.003</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>b_cert <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.4</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>X <span class="ot">&lt;-</span> (d<span class="sc">$</span>lectura_ref <span class="sc">-</span> b_cert) <span class="sc">/</span> m_cert</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>diferencia <span class="ot">&lt;-</span> d<span class="sc">$</span>lectura_uut <span class="sc">-</span> d<span class="sc">$</span>X</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># El porcentaje se informa solo para niveles altos; no para ceros.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>porcentaje <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>X <span class="sc">&gt;</span> <span class="dv">50</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> d<span class="sc">$</span>diferencia <span class="sc">/</span> d<span class="sc">$</span>X,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="cn">NA_real_</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>cumple_punto <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>X <span class="sc">&lt;=</span> <span class="dv">50</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(d<span class="sc">$</span>diferencia) <span class="sc">&lt;=</span> <span class="fl">1.5</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(d<span class="sc">$</span>porcentaje) <span class="sc">&lt;=</span> <span class="fl">3.1</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Regresiones solicitadas: incluyen ceros y niveles.</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>indices <span class="ot">&lt;-</span> <span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(d)), d<span class="sc">$</span>ciclo)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ajustes <span class="ot">&lt;-</span> <span class="fu">lapply</span>(indices, <span class="cf">function</span>(i) {</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(lectura_uut <span class="sc">~</span> X, <span class="at">data =</span> d[i, ])</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>residuo_ciclo <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(indices)) {</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>residuo_ciclo[indices[[nm]]] <span class="ot">&lt;-</span> <span class="fu">residuals</span>(ajustes[[nm]])</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>resumen_ciclos <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(ajustes), <span class="cf">function</span>(nm) {</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> indices[[nm]]</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> d[i, ]</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> ajustes[[nm]]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  k_d <span class="ot">&lt;-</span> <span class="fu">which.max</span>(<span class="fu">abs</span>(z<span class="sc">$</span>diferencia))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  k_e <span class="ot">&lt;-</span> <span class="fu">which.max</span>(<span class="fu">abs</span>(<span class="fu">residuals</span>(fit)))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">ciclo =</span> <span class="fu">as.integer</span>(nm),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercepto =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(fit)[<span class="dv">1</span>]),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">pendiente =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(fit)[<span class="dv">2</span>]),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">s_residual =</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>sigma,</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxima_diferencia =</span> <span class="fu">max</span>(<span class="fu">abs</span>(z<span class="sc">$</span>diferencia)),</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">punto_max_d =</span> <span class="fu">paste</span>(z<span class="sc">$</span>punto[k_d], z<span class="sc">$</span>nivel_nominal[k_d]),</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">maximo_residuo =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">residuals</span>(fit))),</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">punto_max_residuo =</span> <span class="fu">paste</span>(z<span class="sc">$</span>punto[k_e], z<span class="sc">$</span>nivel_nominal[k_e]),</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">cero_pre =</span> z<span class="sc">$</span>lectura_uut[z<span class="sc">$</span>punto <span class="sc">==</span> <span class="st">&quot;cero_pre&quot;</span>][<span class="dv">1</span>],</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">cero_post =</span> z<span class="sc">$</span>lectura_uut[z<span class="sc">$</span>punto <span class="sc">==</span> <span class="st">&quot;cero_post&quot;</span>][<span class="dv">1</span>],</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">cambio_cero =</span> z<span class="sc">$</span>lectura_uut[z<span class="sc">$</span>punto <span class="sc">==</span> <span class="st">&quot;cero_post&quot;</span>][<span class="dv">1</span>] <span class="sc">-</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>      z<span class="sc">$</span>lectura_uut[z<span class="sc">$</span>punto <span class="sc">==</span> <span class="st">&quot;cero_pre&quot;</span>][<span class="dv">1</span>]</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>ajuste_global <span class="ot">&lt;-</span> <span class="fu">lm</span>(lectura_uut <span class="sc">~</span> X, <span class="at">data =</span> d)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>sd_pendientes <span class="ot">&lt;-</span> <span class="fu">sd</span>(resumen_ciclos<span class="sc">$</span>pendiente)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>sd_interceptos <span class="ot">&lt;-</span> <span class="fu">sd</span>(resumen_ciclos<span class="sc">$</span>intercepto)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(d[, <span class="fu">c</span>(<span class="st">&quot;ciclo&quot;</span>, <span class="st">&quot;punto&quot;</span>, <span class="st">&quot;nivel_nominal&quot;</span>, <span class="st">&quot;lectura_ref&quot;</span>,</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;X&quot;</span>, <span class="st">&quot;lectura_uut&quot;</span>, <span class="st">&quot;diferencia&quot;</span>, <span class="st">&quot;porcentaje&quot;</span>,</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;residuo_ciclo&quot;</span>, <span class="st">&quot;cumple_punto&quot;</span>)], <span class="at">digits =</span> <span class="dv">10</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(resumen_ciclos, <span class="at">digits =</span> <span class="dv">10</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(ajuste_global), <span class="at">digits =</span> <span class="dv">10</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD pendientes:&quot;</span>, sd_pendientes, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD interceptos:&quot;</span>, sd_interceptos, <span class="st">&quot;ppb</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>residuos_medios <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  <span class="fu">residuals</span>(ajuste_global),</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">list</span>(<span class="at">nivel_nominal =</span> d<span class="sc">$</span>nivel_nominal),</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">FUN =</span> mean</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(residuos_medios, <span class="at">digits =</span> <span class="dv">10</span>)</span></code></pre></div>
+<h2 id="resultado-final">4. Resultado final</h2>
+<blockquote>
+<p><strong>CONFORME según la regla binaria del ejercicio.</strong>
+Cumplen todos los puntos, las pendientes e interceptos de los tres
+ciclos y las dos condiciones de estabilidad entre ciclos. La evidencia
+no justifica ajustar el equipo: primero debe conservarse el estado
+encontrado. No obstante, los residuos y las diferencias a 180 ppb
+muestran una falta de ajuste lineal leve en el extremo alto, y el ciclo
+3 presenta un cambio de cero de −0.63 ppb. Antes de intervenir se deben
+comprobar estabilización, aire cero, fugas, tubería, flujo, presión,
+temperatura y aplicación correcta del certificado.</p>
+<p><strong>Alcance de la conclusión:</strong> esta conformidad es la
+decisión binaria definida por el ejercicio para los 24 puntos y tres
+ciclos ensayados. No equivale a demostrar ausencia de sesgo o deriva
+histórica fuera de este intervalo, condiciones, montaje y periodo.</p>
+</blockquote>
+<h2 id="rúbrica-corta">5. Rúbrica corta</h2>
+<ul>
+<li><strong>Completa:</strong> corrige con (X=(I_{ref}+0.4)/1.003),
+conserva <code>lectura_ref</code>, calcula diferencias en las 24 filas,
+usa ceros y niveles en las regresiones por ciclo, informa residuos,
+estabilidad, falta de ajuste alto, completa matriz de cobertura y
+concluye conforme con comprobaciones previas al ajuste. Ajuste global es
+opcional.</li>
+<li><strong>Parcial:</strong> llega a la decisión correcta, pero omite
+alguna operación, los ceros, la deriva, matriz de cobertura o análisis
+de residuos.</li>
+<li><strong>Incorrecta:</strong> usa <code>lectura_ref</code> sin
+corregir, aplica la ecuación del certificado al revés, excluye los ceros
+de las regresiones solicitadas, calcula porcentajes para decidir en
+cero, modifica límites con la incertidumbre o decide usando solo
+pendiente o (R^2).</li>
+</ul>
+<h2 id="errores-esperables">6. Errores esperables</h2>
+<ol type="1">
+<li>Usar (X=mI_{ref}+b) en vez de (X=(I_{ref}-b)/m).</li>
+<li>Sobrescribir <code>lectura_ref</code> y perder el dato
+original.</li>
+<li>Ajustar solo los seis niveles, aunque el enunciado pide usar ceros y
+niveles.</li>
+<li>Mezclar los tres ciclos en una única regresión y omitir los ajustes
+individuales.</li>
+<li>Aplicar 3.1 % a puntos con (X ), especialmente a los ceros.</li>
+<li>Comparar la diferencia en ppb de 180 ppb con el límite de 1.5 ppb,
+en lugar de usar el porcentaje.</li>
+<li>Redondear pendientes e interceptos antes de calcular residuos o
+desviaciones estándar.</li>
+<li>Usar desviación estándar poblacional en vez de muestral.</li>
+<li>Concluir que un (R^2) muy alto elimina la necesidad de revisar
+residuos.</li>
+<li>Confundir variación de cero dentro de un ciclo con una estimación
+completa de deriva histórica.</li>
+<li>Declarar demostrada una causa solo porque los residuos sugieren
+curvatura.</li>
+<li>Ajustar el instrumento antes de verificar montaje, estabilidad,
+referencia y condiciones ambientales.</li>
+<li>Usar límites de conformidad como incertidumbre estándar.</li>
+<li>Sumar residual, repetibilidad y precisión intermedia sin revisar
+solapamiento.</li>
+<li>Suponer que incertidumbre del patrón está incluida automáticamente
+en regresión OLS.</li>
+<li>Extrapolar función fuera del intervalo calibrado.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "documentos": [
+    {
+      "documento": "M1_trazabilidad_slides.md",
+      "diapositivas": 62,
+      "ejercicio": [
+        36,
+        45
+      ],
+      "solucionario": [
+        46,
+        61
+      ],
+      "objetivos": 5,
+      "max_palabras_parrafo": 37,
+      "notas": 62,
+      "ecuaciones_editables": 4,
+      "ecuaciones_notas": 0,
+      "resultado": "OK"
+    },
+    {
+      "documento": "M2_modelo_medicion_slides.md",
+      "diapositivas": 73,
+      "ejercicio": [
+        47,
+        55
+      ],
+      "solucionario": [
+        56,
+        72
+      ],
+      "objetivos": 6,
+      "max_palabras_parrafo": 41,
+      "notas": 73,
+      "ecuaciones_editables": 100,
+      "ecuaciones_notas": 0,
+      "resultado": "OK"
+    },
+    {
+      "documento": "M3_conceptos_gum_slides.md",
+      "diapositivas": 88,
+      "ejercicio": [
+        51,
+        60
+      ],
+      "solucionario": [
+        61,
+        78
+      ],
+      "objetivos": 5,
+      "max_palabras_parrafo": 48,
+      "notas": 88,
+      "ecuaciones_editables": 74,
+      "ecuaciones_notas": 0,
+      "resultado": "OK",
+      "docx": {
+        "docx": "M3_conceptos_gum_slides.docx",
+        "ecuaciones_editables": 74
+      }
+    },
+    {
+      "documento": "M4_presupuesto_analizador_slides.md",
+      "diapositivas": 95,
+      "ejercicio": [
+        40,
+        56
+      ],
+      "solucionario": [
+        57,
+        89
+      ],
+      "objetivos": 8,
+      "max_palabras_parrafo": 52,
+      "notas": 95,
+      "ecuaciones_editables": 63,
+      "ecuaciones_notas": 0,
+      "resultado": "OK",
+      "docx": {
+        "docx": "M4_presupuesto_analizador_slides.docx",
+        "ecuaciones_editables": 63
+      }
+    },
+    {
+      "documento": "M5_patrones_transferencia_slides.md",
+      "diapositivas": 150,
+      "ejercicio": [
+        40,
+        81
+      ],
+      "solucionario": [
+        82,
+        138
+      ],
+      "objetivos": 8,
+      "max_palabras_parrafo": 38,
+      "notas": 150,
+      "ecuaciones_editables": 170,
+      "ecuaciones_notas": 0,
+      "resultado": "OK",
+      "docx": {
+        "docx": "M5_patrones_transferencia_slides.docx",
+        "ecuaciones_editables": 170
+      }
+    },
+    {
+      "documento": "M6_no_nox_quimioluminiscencia_slides.md",
+      "diapositivas": 118,
+      "ejercicio": [
+        68,
+        88
+      ],
+      "solucionario": [
+        89,
+        113
+      ],
+      "objetivos": 10,
+      "max_palabras_parrafo": 41,
+      "notas": 118,
+      "ecuaciones_editables": 58,
+      "ecuaciones_notas": 0,
+      "resultado": "OK",
+      "docx": {
+        "docx": "M6_no_nox_quimioluminiscencia_slides.docx",
+        "ecuaciones_editables": 58
+      }
+    },
+    {
+      "documento": "M7_taller_slides.md",
+      "diapositivas": 85,
+      "ejercicio": [
+        41,
+        53
+      ],
+      "solucionario": [
+        54,
+        77
+      ],
+      "objetivos": 7,
+      "max_palabras_parrafo": 42,
+      "notas": 85,
+      "ecuaciones_editables": 107,
+      "ecuaciones_notas": 0,
+      "resultado": "OK",
+      "docx": {
+        "docx": "M7_taller_slides.docx",
+        "ecuaciones_editables": 107
+      }
+    }
+  ],
+  "recalculo_M2": {
+    "c_T": 0.335401643468053,
+    "c_P": -0.9869232667160128,
+    "u_T": 0.05031024652020795,
+    "u_P": 0.04934616333580064,
+    "diferencia": 0.0009640831844073064,
+    "razon": 1.0195371457320141
+  },
+  "recalculo_M3_Sabio": {
+    "componentes_ppb": [
+      0.6,
+      0.5773502691896258,
+      1.1547005383792517,
+      0.6928203230275509
+    ],
+    "total_ppb": 1.5832456116050557
+  }
+}

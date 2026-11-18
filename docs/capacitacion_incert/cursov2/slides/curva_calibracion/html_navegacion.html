@@ -1,0 +1,73 @@
+<div id="progress"></div>
+<div id="bar">
+  <button id="prev" aria-label="Anterior">◀</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Siguiente">▶</button>
+  <button id="notes" title="Mostrar notas (N)">Notas</button>
+  <button id="theme" title="Tema claro/oscuro">Tema</button>
+</div>
+<script>
+(function () {
+  // Reorganiza el HTML de Pandoc (--section-divs) en diapositivas:
+  // portada, separadores (#) y una diapositiva por cada ##.
+  var deck = document.createElement("main");
+  deck.id = "deck";
+  function slide(cls) { var s = document.createElement("section"); s.className = "slide " + cls; deck.appendChild(s); return s; }
+
+  var header = document.getElementById("title-block-header");
+  if (header) {
+    var c = slide("cover");
+    Array.prototype.forEach.call(header.children, function (el) { c.appendChild(el.cloneNode(true)); });
+  }
+  var group = "";
+  Array.prototype.forEach.call(document.querySelectorAll("body > section"), function (sec) {
+    var addLevel2 = function (s2) { var sl = slide(group); while (s2.firstChild) sl.appendChild(s2.firstChild); };
+    if (sec.classList.contains("level1")) {
+      var title = sec.querySelector("h1").textContent;
+      group = /Método 1/.test(title) ? "m1" : /Método 2/.test(title) ? "m2" : "";
+      var d = slide("divider " + group);
+      d.appendChild(sec.querySelector("h1"));
+      Array.prototype.forEach.call(sec.querySelectorAll(":scope > section.level2"), addLevel2);
+    } else {
+      addLevel2(sec);
+    }
+    sec.remove();
+  });
+  document.body.insertBefore(deck, document.body.firstChild);
+
+  var slides = deck.querySelectorAll(".slide"), i = 0;
+  var fromHash = parseInt(location.hash.slice(1), 10);
+  if (fromHash >= 1 && fromHash <= slides.length) i = fromHash - 1;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    document.getElementById("count").textContent = (i + 1) + " / " + slides.length;
+    document.getElementById("progress").style.width = (100 * (i + 1) / slides.length) + "%";
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  document.getElementById("prev").onclick = function () { show(i - 1); };
+  document.getElementById("next").onclick = function () { show(i + 1); };
+  document.getElementById("notes").onclick = function () { document.body.classList.toggle("show-notes"); };
+  document.getElementById("theme").onclick = function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+  };
+  document.addEventListener("keydown", function (e) {
+    if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "n" || e.key === "N") document.body.classList.toggle("show-notes");
+  });
+  var x0 = null;
+  deck.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  show(i);
+})();
+</script>

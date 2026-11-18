@@ -1,6 +1,6 @@
 # E08 — Deriva de cero y span 24 h/7 d (pasivo, precurso)
 
-Enlaza con **M4**: es el experimento concreto del plan de reemplazo para deriva. **Debe iniciarse ≥7 días antes de la sesión práctica de laboratorio** (ver `P0_agenda_practica.md`). Alimenta la deriva de **E15**.
+Enlaza con **M4**: es el experimento concreto del plan de reemplazo para deriva. **Debe iniciarse ≥7 días antes de P1** (prerrequisito en `P0_agenda_practica.md`). Si no se inició a tiempo, E15 usa el límite documental del fabricante como sustituto, declarado como documental (ver criterios). Alimenta la deriva de **E15**.
 
 ## Objetivo y componente ilustrado
 
@@ -58,7 +58,7 @@ Si la corrección de cero es diaria y el máximo cambio entre correcciones es `a
 
 ## Criterios de aceptación
 
-Basados en Thermo 49i como referencia didáctica, salvo especificación propia más aplicable:
+Basados en Thermo 49i como referencia didáctica, salvo especificación propia más aplicable. Sustituto documental si no hay serie propia de ≥7 días: los mismos límites de cero como especificación documental, declarados como tales en E15 y como limitación.
 
 - Deriva de cero `<1 nmol/mol/24 h`.
 - Deriva de cero `<2 nmol/mol/7 d`.

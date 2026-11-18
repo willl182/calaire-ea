@@ -1,0 +1,11 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Claude Code doesn't recognize the model "gpt-6-luna", so it assumes a context window of 200k tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+[claude-code:unrecognized_model] {"model":"gpt-6-luna","query_source":"generate_session_title"}
+Implementé el generador y creé `memoria_calculo_M7.xlsx`. No hice commits.
+
+**Controles**
+- **OK** — Se generaron las ocho hojas en el orden indicado y se incrustaron las 24 filas del CSV tras validar cabecera, ciclos y puntos nominales.
+- **OK** — El ZIP abre, todas las partes XML parsean y las 133 fórmulas tienen `<v>` en caché.
+- **OK** — Las cachés de referencia coinciden, incluida \(u(x)=0.4045540754954769\), varianza \(0.38331612521423997\), \(u_c=0.6191252904010948\), \(U=1.2382505808021895\) y las tres diferencias E02.
+- **OK** — LibreOffice está disponible; se recalculó el libro y se exportó a CSV en `/tmp`. El recálculo XLSX conservó las ocho hojas.
+- **REVISAR** — La exportación a CSV se realizó, pero no comparé automáticamente sus valores exportados contra cada caché.

@@ -1,0 +1,84 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #1d2430; --muted: #5b6575;
+  --accent: #0b6e8a; --accent-soft: #e3f1f5; --line: #d9dee5; --m1: #0b6e8a; --m2: #b5541b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --card: #1b2129; --ink: #e6e9ee; --muted: #9aa4b2;
+    --accent: #5cc2de; --accent-soft: #1f3540; --line: #2e3742; --m1: #5cc2de; --m2: #f0a070;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --card: #1b2129; --ink: #e6e9ee; --muted: #9aa4b2;
+  --accent: #5cc2de; --accent-soft: #1f3540; --line: #2e3742; --m1: #5cc2de; --m2: #f0a070;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: none; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 18px/1.5 "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden; height: 100vh;
+}
+#deck { height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px 16px 64px; }
+.slide {
+  display: none; width: min(1100px, 100%); max-height: calc(100vh - 96px); overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: clamp(20px, 4vw, 48px); box-shadow: 0 6px 24px rgba(0,0,0,.06);
+  border-top: 6px solid var(--accent);
+}
+.slide.m1 { border-top-color: var(--m1); }
+.slide.m2 { border-top-color: var(--m2); }
+.slide.active { display: block; }
+.slide.cover, .slide.divider { text-align: center; padding-top: 12vh; padding-bottom: 12vh; }
+.slide.cover h1 { font-size: clamp(30px, 5vw, 52px); margin: 0 0 12px; }
+.slide.divider h1 { font-size: clamp(28px, 4.5vw, 46px); margin: 0; color: var(--accent); }
+.slide.m2.divider h1 { color: var(--m2); }
+.subtitle { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); margin: 0 0 18px; }
+.author { color: var(--muted); }
+h2 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 32px); color: var(--ink); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95em; display: block; overflow-x: auto; }
+colgroup col { width: auto !important; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+th { background: var(--accent-soft); text-align: left; }
+tbody tr:hover { background: var(--accent-soft); }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; font-size: .92em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+td code { white-space: nowrap; }
+.math.display { display: block; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+math[display="block"] { margin: 6px 0; font-size: 1.15em; overflow: visible; }
+li { margin: 6px 0; }
+figure { margin: 0; text-align: center; }
+figure img { max-width: 100%; max-height: 58vh; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: .85em; margin-top: 8px; }
+blockquote { margin: 0 0 16px; padding: 14px 18px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 1.08em; }
+blockquote p { margin: 0; }
+.notes {
+  display: none; margin-top: 22px; padding: 12px 14px; border-left: 4px solid var(--muted);
+  background: var(--bg); color: var(--muted); font-size: .85em;
+}
+body.show-notes .notes { display: block; }
+#bar {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: flex; gap: 8px;
+  align-items: center; justify-content: center; background: var(--card); border-top: 1px solid var(--line);
+  font-size: 14px; color: var(--muted);
+}
+#bar button {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 12px; font: inherit; cursor: pointer;
+}
+#bar button:hover { border-color: var(--accent); }
+#progress { position: fixed; left: 0; bottom: 52px; height: 3px; background: var(--accent); transition: width .2s; }
+#TOC, header#title-block-header { display: none; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  table { font-size: .82em; }
+  th, td { padding: 5px 6px; }
+}
+@media print {
+  body { overflow: visible; height: auto; }
+  #deck { display: block; height: auto; padding: 0; }
+  .slide { display: block; page-break-after: always; max-height: none; box-shadow: none; }
+  #bar, #progress { display: none; }
+}
+</style>

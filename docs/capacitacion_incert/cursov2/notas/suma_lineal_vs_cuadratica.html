@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suma lineal o cuadrática</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1f2328; --muted: #5b636d; --card: #ffffff; --line: #e3e0d8;
+  --accent: #1d5fa8; --ok: #2f7d4f; --warn: #a55a12; --bad: #b3261e;
+  --ok-bg: #eaf5ee; --warn-bg: #fbf1e5; --bad-bg: #fbeceb; --note-bg: #eef3fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --fg: #e6e6e3; --muted: #a0a6ad; --card: #1d2024; --line: #33373d;
+    --accent: #7fb2ec; --ok: #7cc79a; --warn: #e5a35c; --bad: #f08a83;
+    --ok-bg: #1b2a21; --warn-bg: #2d2418; --bad-bg: #2e1c1b; --note-bg: #1b2533;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --fg: #e6e6e3; --muted: #a0a6ad; --card: #1d2024; --line: #33373d;
+  --accent: #7fb2ec; --ok: #7cc79a; --warn: #e5a35c; --bad: #f08a83;
+  --ok-bg: #1b2a21; --warn-bg: #2d2418; --bad-bg: #2e1c1b; --note-bg: #1b2533;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.35rem; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+p.lead { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+.math { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.08rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+.answer { background: var(--note-bg); border-left: 4px solid var(--accent); border-radius: 6px;
+  padding: 14px 18px; margin: 20px 0; }
+.answer strong { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .96rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+.tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.t-ok { background: var(--ok-bg); color: var(--ok); }
+.t-warn { background: var(--warn-bg); color: var(--warn); }
+.t-bad { background: var(--bad-bg); color: var(--bad); }
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.case { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.case h3 { margin-top: 0; }
+.case .math { font-size: 1rem; padding: 8px 10px; }
+.deriv { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+.deriv ol { margin: 6px 0 0; padding-left: 22px; }
+.deriv li { margin: 8px 0; }
+.deriv .step { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.12rem; display: block; margin-top: 2px; overflow-x: auto; white-space: nowrap; }
+.deriv .why { color: var(--muted); font-size: .92rem; }
+.hl { background: var(--warn-bg); color: var(--warn); border-radius: 4px; padding: 0 4px; }
+figure { margin: 16px 0 24px; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.tr { font-size: 1.12rem; line-height: 1.7; background: var(--card); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 14px; }
+.tr > b { color: var(--muted); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .03em; }
+.tr p { margin: 8px 0; }
+.cm { font-size: .98rem; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 10px 0 24px; }
+.calc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.calc .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
+.calc label { font-size: .92rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.calc input[type=number] { width: 80px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+.calc input[type=range] { width: 180px; }
+.calc output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars { display: grid; grid-template-columns: 150px 1fr 70px; gap: 6px 10px; align-items: center; font-size: .9rem; }
+.bar { height: 14px; border-radius: 4px; background: var(--accent); min-width: 2px; }
+.bar.lin { background: var(--warn); } .bar.rss { background: var(--ok); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
+a { color: var(--accent); }
+@media (max-width: 560px) { .bars { grid-template-columns: 110px 1fr 56px; } h1 { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>¿Suma lineal o suma cuadrática de incertidumbres?</h1>
+<p class="lead">Con extractos de la GUM (JCGM 100:2008).</p>
+
+<div class="answer">
+  <p style="margin-top:0">Lo que decide si se suma lineal o en cuadratura es la <b>correlación</b> entre las contribuciones. Que sean incertidumbres estándar o combinadas no cambia nada: una incertidumbre combinada <i>u</i><sub>c</sub> también es una desviación estándar y se trata igual que cualquier otra (GUM §5.1.2 y §4.3.3, Nota).</p>
+  <p style="margin-bottom:0">La suma lineal de las <i>u</i> solo es correcta en el caso especial de correlación total, <i>r</i> = +1 (GUM §5.2.2, Nota 1).</p>
+</div>
+
+<h2>1. Los casos</h2>
+
+<table>
+  <thead><tr><th>Situación</th><th>Cómo se combina</th><th>GUM</th></tr></thead>
+  <tbody>
+    <tr><td>Contribuciones <b>independientes</b>, sean estándar o ya combinadas</td><td><span class="tag t-ok">Cuadratura</span><br><i>u</i><sub>c</sub> = √( Σ c<sub>i</sub>² u²(x<sub>i</sub>) )</td><td>§5.1.2, ec. (10)</td></tr>
+    <tr><td>Correlación <b>parcial</b>, 0 &lt; |r| &lt; 1</td><td><span class="tag t-warn">Cuadratura + covarianza</span><br>se suma 2 c<sub>i</sub> c<sub>j</sub> u(x<sub>i</sub>) u(x<sub>j</sub>) r(x<sub>i</sub>, x<sub>j</sub>)</td><td>§5.2.2, ec. (13)–(16)</td></tr>
+    <tr><td>Correlación <b>total</b>, r = +1</td><td><span class="tag t-bad">Lineal</span><br><i>u</i><sub>c</sub> = Σ c<sub>i</sub> u(x<sub>i</sub>)</td><td>§5.2.2, Nota 1</td></tr>
+    <tr><td>Incertidumbres <b>expandidas</b> U (certificados)</td><td>Primero u = U/k; después, la regla que corresponda según la correlación</td><td>§4.3.3</td></tr>
+  </tbody>
+</table>
+
+<p>Lo que siempre se suma linealmente son las <b>varianzas</b> u², no las u. «Sumar varianzas» y «combinar en cuadratura» son la misma operación.</p>
+
+<h3>Desarrollo: por qué con r = +1 queda una suma lineal</h3>
+<p>A simple vista la fórmula de la GUM no parece una suma lineal. Se ve al desarrollarla con dos contribuciones, llamando <i>a</i> = c₁·u(x₁) y <i>b</i> = c₂·u(x₂):</p>
+<div class="deriv">
+  <ol>
+    <li>Ley general con correlación (GUM ec. 16, para N = 2):
+      <span class="step">u<sub>c</sub>² = a² + b² + 2·a·b·r</span></li>
+    <li>Con correlación total, r = +1:
+      <span class="step">u<sub>c</sub>² = a² + b² + 2·a·b</span></li>
+    <li>Eso es un binomio cuadrado perfecto, (a + b)² = a² + 2ab + b²:
+      <span class="step">u<sub>c</sub>² = <span class="hl">(a + b)²</span></span></li>
+    <li>Al sacar la raíz cuadrada desaparece el cuadrado:
+      <span class="step">u<sub>c</sub> = <span class="hl">a + b</span> &nbsp;→ suma lineal</span></li>
+  </ol>
+</div>
+<p>Comparación con los otros valores de r:</p>
+<div class="deriv">
+  <ol>
+    <li><b>r = 0</b> (independientes): el término cruzado vale cero.
+      <span class="step">u<sub>c</sub>² = a² + b² &nbsp;→ u<sub>c</sub> = √(a² + b²) &nbsp;(cuadratura)</span></li>
+    <li><b>r = −1</b>, o r = +1 con sensibilidades de signo opuesto:
+      <span class="step">u<sub>c</sub>² = a² + b² − 2·a·b = (a − b)² &nbsp;→ u<sub>c</sub> = |a − b|</span></li>
+    <li><b>Con N contribuciones y r = +1</b> entre todos los pares, el cuadrado de una suma contiene todos los productos cruzados:
+      <span class="step">(a₁ + a₂ + … + a<sub>N</sub>)² = Σ a<sub>i</sub>² + 2 ΣΣ<sub>i&lt;j</sub> a<sub>i</sub> a<sub>j</sub></span>
+      <span class="why">Es exactamente la ec. (16) con todos los r = 1. Por eso la GUM escribe u<sub>c</sub>² = [Σ c<sub>i</sub> u(x<sub>i</sub>)]², y u<sub>c</sub> = Σ c<sub>i</sub> u(x<sub>i</sub>).</span></li>
+  </ol>
+</div>
+<p><b>Ejemplo de los resistores de la GUM:</b> diez términos iguales, a = 100 mΩ, todos con r = +1.</p>
+<div class="math">u<sub>c</sub>² = 10·a² + 2·45·a² = 100·a² = (10·a)² &nbsp;→&nbsp; u<sub>c</sub> = 10 × 100 mΩ = 1 Ω</div>
+<p>Hay 45 pares distintos entre diez resistores. Si se ignoran esos términos cruzados queda √(10·a²) = √10 × 100 mΩ ≈ 0.32 Ω, que es el valor incorrecto que señala la GUM.</p>
+
+<div class="cases">
+  <div class="case">
+    <h3>Independientes (r = 0)</h3>
+    <div class="math">√(0.6² + 0.8²) = 1.0</div>
+    <p style="margin:0">Es el caso habitual en un presupuesto de O₃: ruido, resolución, patrón, línea de muestreo.</p>
+  </div>
+  <div class="case">
+    <h3>Totalmente correlacionadas (r = +1)</h3>
+    <div class="math">√(0.6² + 0.8² + 2·0.6·0.8·1)<br>= √(0.6 + 0.8)² = 0.6 + 0.8 = 1.4</div>
+    <p style="margin:0">Ambas contribuciones vienen de la misma fuente: el mismo patrón, el mismo certificado o la misma σ.</p>
+  </div>
+  <div class="case">
+    <h3>Diferencia con fuente común</h3>
+    <div class="math">√(0.6² + 0.8² − 2·0.6·0.8·1)<br>= √(0.6 − 0.8)² = |0.6 − 0.8| = 0.2</div>
+    <p style="margin:0">Con r = +1 pero sensibilidades de signo opuesto, la fuente común se cancela. Es el caso de NO₂ = NOx − NO.</p>
+  </div>
+</div>
+
+<h3>Calculadora: dos contribuciones</h3>
+<div class="calc">
+  <div class="row">
+    <label>c₁·u₁ <input type="number" id="u1" value="0.6" step="0.1" min="0"></label>
+    <label>c₂·u₂ <input type="number" id="u2" value="0.8" step="0.1"></label>
+    <label>r <input type="range" id="r" min="-1" max="1" step="0.05" value="0"> <output id="rv">0.00</output></label>
+  </div>
+  <div class="bars">
+    <span>Lineal |a| + |b|</span><div class="bar lin" id="b_lin"></div><span class="num" id="v_lin"></span>
+    <span>Cuadratura (r = 0)</span><div class="bar rss" id="b_rss"></div><span class="num" id="v_rss"></span>
+    <span><b>GUM con r</b></span><div class="bar" id="b_gum"></div><span class="num" id="v_gum"></span>
+  </div>
+  <p style="margin:10px 0 0;font-size:.9rem;color:var(--muted)">u<sub>c</sub>² = a² + b² + 2·a·b·r. Ponga r = +1 para obtener la suma lineal. Use un valor negativo en c₂·u₂ para representar una diferencia.</p>
+</div>
+
+<h2>2. Extractos de la GUM</h2>
+<p>Capturas de JCGM 100:2008 (<i>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</i>), edición en inglés publicada por el BIPM. Cada captura va seguida de la traducción completa del párrafo. Las ecuaciones se indican entre corchetes y pueden leerse en la captura.</p>
+
+<h3>§5.1.2: ley de propagación para entradas independientes</h3>
+<figure>
+  <img src="capturas_gum/gum_5_1_2.png" alt="GUM 5.1.2, ecuación 10">
+  <figcaption>JCGM 100:2008, §5.1.2, p. 19 (PDF p. 31).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>5.1.2</b> La incertidumbre estándar combinada u<sub>c</sub>(y) es la raíz cuadrada positiva de la varianza combinada u<sub>c</sub>²(y), que está dada por [ec. (10)], donde f es la función dada en la ecuación (1). Cada u(x<sub>i</sub>) es una incertidumbre estándar evaluada como se describe en 4.2 (evaluación Tipo A) o en 4.3 (evaluación Tipo B). La incertidumbre estándar combinada u<sub>c</sub>(y) es una desviación estándar estimada y caracteriza la dispersión de los valores que podrían atribuirse razonablemente al mensurando Y (véase 2.2.3).</p>
+<p>La ecuación (10) y su equivalente para magnitudes de entrada correlacionadas, la ecuación (13), ambas basadas en una aproximación en serie de Taylor de primer orden de Y = f(X<sub>1</sub>, X<sub>2</sub>, …, X<sub>N</sub>), expresan lo que en esta Guía se denomina <i>ley de propagación de la incertidumbre</i> (véanse E.3.1 y E.3.2).</p>
+</div>
+
+<h3>§4.3.3: las incertidumbres citadas se pasan a estándar y luego se tratan igual</h3>
+<figure>
+  <img src="capturas_gum/gum_4_3_3.png" alt="GUM 4.3.3, conversión de incertidumbre expandida a estándar">
+  <figcaption>JCGM 100:2008, §4.3.3, p. 12 (PDF p. 24).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>4.3.3</b> Si la estimación x<sub>i</sub> se toma de una especificación del fabricante, un certificado de calibración, un manual u otra fuente, y su incertidumbre declarada se indica como un múltiplo determinado de una desviación estándar, la incertidumbre estándar u(x<sub>i</sub>) es simplemente el valor declarado dividido por el multiplicador, y la varianza estimada u²(x<sub>i</sub>) es el cuadrado de ese cociente.</p>
+<p><b>EJEMPLO</b> Un certificado de calibración establece que la masa de un patrón de masa de acero inoxidable m<sub>S</sub>, de valor nominal un kilogramo, es 1 000,000 325 g y que «la incertidumbre de este valor es 240 µg al nivel de tres desviaciones estándar». La incertidumbre estándar del patrón de masa es entonces simplemente u(m<sub>S</sub>) = (240 µg)/3 = 80 µg. Esto corresponde a una incertidumbre estándar relativa u(m<sub>S</sub>)/m<sub>S</sub> de 80 × 10⁻⁹ (véase 5.1.6). La varianza estimada es u²(m<sub>S</sub>) = (80 µg)² = 6,4 × 10⁻⁹ g².</p>
+<p><b>NOTA</b> En muchos casos se proporciona poca o ninguna información sobre los componentes individuales a partir de los cuales se ha obtenido la incertidumbre declarada. En general, esto no tiene importancia para expresar la incertidumbre según las prácticas de esta <i>Guía</i>, ya que <u>todas las incertidumbres estándar se tratan de la misma manera</u> cuando se calcula la incertidumbre estándar combinada de un resultado de medición (véase el capítulo 5).</p>
+</div>
+
+<h3>§4.1.3: las entradas pueden traer una incertidumbre ya evaluada fuera</h3>
+<figure>
+  <img src="capturas_gum/gum_4_1_3.png" alt="GUM 4.1.3, categorías de magnitudes de entrada">
+  <figcaption>JCGM 100:2008, §4.1.3, p. 9 (PDF p. 21).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>4.1.3</b> El conjunto de magnitudes de entrada X<sub>1</sub>, X<sub>2</sub>, …, X<sub>N</sub> puede clasificarse en:</p>
+<p>— magnitudes cuyos valores <i>e incertidumbres</i> se determinan directamente en la medición en curso. Estos valores e incertidumbres pueden obtenerse, por ejemplo, de una sola observación, de observaciones repetidas o de un juicio basado en la experiencia, y pueden implicar la determinación de correcciones a las lecturas del instrumento y de correcciones por magnitudes de influencia, como la temperatura ambiente, la presión barométrica y la humedad;</p>
+<p>— magnitudes cuyos valores <i>e incertidumbres</i> se incorporan a la medición desde fuentes externas, como las magnitudes asociadas a patrones de medición calibrados, materiales de referencia certificados y datos de referencia obtenidos de manuales.</p>
+</div>
+<p class="cm"><b>Lectura para el curso:</b> en el segundo caso, la incertidumbre que llega de fuera puede ser una incertidumbre combinada (la del patrón de transferencia, por ejemplo). Aun así entra al presupuesto como un u(x<sub>i</sub>) más.</p>
+
+<h3>§5.2.1–5.2.2: entradas correlacionadas</h3>
+<figure>
+  <img src="capturas_gum/gum_5_2_1_5_2_2.png" alt="GUM 5.2.1 y 5.2.2, ecuaciones 13 a 16">
+  <figcaption>JCGM 100:2008, §5.2.1–5.2.2, p. 21 (PDF p. 33).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>5.2.1</b> La ecuación (10) y las que se derivan de ella, como las ecuaciones (11a) y (12), son válidas únicamente si las magnitudes de entrada X<sub>i</sub> son independientes o no correlacionadas (las variables aleatorias, no las magnitudes físicas que se suponen invariantes; véase 4.1.1, Nota 1). Si algunas de las X<sub>i</sub> están correlacionadas de forma significativa, las correlaciones deben tenerse en cuenta.</p>
+<p><b>5.2.2</b> Cuando las magnitudes de entrada están correlacionadas, la expresión apropiada para la varianza combinada u<sub>c</sub>²(y) asociada al resultado de una medición es [ec. (13)], donde x<sub>i</sub> y x<sub>j</sub> son las estimaciones de X<sub>i</sub> y X<sub>j</sub>, y u(x<sub>i</sub>, x<sub>j</sub>) = u(x<sub>j</sub>, x<sub>i</sub>) es la covarianza estimada asociada a x<sub>i</sub> y x<sub>j</sub>. El grado de correlación entre x<sub>i</sub> y x<sub>j</sub> se caracteriza mediante el <b>coeficiente de correlación</b> estimado (C.3.6) [ec. (14)], donde r(x<sub>i</sub>, x<sub>j</sub>) = r(x<sub>j</sub>, x<sub>i</sub>) y −1 ≤ r(x<sub>i</sub>, x<sub>j</sub>) ≤ +1. Si las estimaciones x<sub>i</sub> y x<sub>j</sub> son independientes, r(x<sub>i</sub>, x<sub>j</sub>) = 0, y un cambio en una no implica un cambio esperado en la otra. (Véanse C.2.8, C.3.6 y C.3.7 para un análisis más detallado.)</p>
+<p>En términos de coeficientes de correlación, que se interpretan con más facilidad que las covarianzas, el término de covarianza de la ecuación (13) puede escribirse como [ec. (15)].</p>
+<p>Con ayuda de la ecuación (11b), la ecuación (13) se convierte entonces en [ec. (16)].</p>
+</div>
+
+<h3>§5.2.2, Nota 1: el único caso de suma lineal</h3>
+<figure>
+  <img src="capturas_gum/gum_5_2_2_nota1.png" alt="GUM 5.2.2 Nota 1, suma lineal cuando r = +1">
+  <figcaption>JCGM 100:2008, §5.2.2, Nota 1, p. 21 (PDF p. 33).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>NOTA 1</b> Para el caso muy especial en que <i>todas</i> las estimaciones de entrada están correlacionadas con coeficientes de correlación r(x<sub>i</sub>, x<sub>j</sub>) = +1, la ecuación (16) se reduce a</p>
+<p style="text-align:center">u<sub>c</sub>²(y) = [Σ c<sub>i</sub> u(x<sub>i</sub>)]² = [Σ (∂f/∂x<sub>i</sub>) u(x<sub>i</sub>)]²</p>
+<p>La incertidumbre estándar combinada u<sub>c</sub>(y) es, por tanto, simplemente una <i>suma lineal</i> de términos que representan la variación de la estimación de salida y generada por la incertidumbre estándar de cada estimación de entrada x<sub>i</sub> (véase 5.1.3). [Esta suma lineal no debe confundirse con la ley general de propagación de errores, aunque tenga una forma similar; las incertidumbres estándar no son errores (véase E.3.2).]</p>
+</div>
+<p class="cm"><b>Desarrollo:</b> con r = 1, la ec. (16) es Σ a<sub>i</sub>² + 2 ΣΣ a<sub>i</sub> a<sub>j</sub>, que es el desarrollo de (Σ a<sub>i</sub>)². Por eso u<sub>c</sub> = Σ a<sub>i</sub>, con a<sub>i</sub> = c<sub>i</sub> u(x<sub>i</sub>).</p>
+
+<figure>
+  <img src="capturas_gum/gum_5_2_2_ejemplo.png" alt="GUM 5.2.2 ejemplo de los diez resistores">
+  <figcaption>JCGM 100:2008, §5.2.2, Nota 1, Ejemplo, p. 22 (PDF p. 34).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>EJEMPLO</b> Diez resistores, cada uno de resistencia nominal R<sub>i</sub> = 1 000 Ω, se calibran, con una incertidumbre de comparación despreciable, con respecto al mismo resistor patrón R<sub>s</sub> de 1 000 Ω, caracterizado por una incertidumbre estándar u(R<sub>s</sub>) = 100 mΩ según su certificado de calibración. Los resistores se conectan en serie con cables de resistencia despreciable para obtener una resistencia de referencia R<sub>ref</sub> de valor nominal 10 kΩ. Así, R<sub>ref</sub> = f(R<sub>i</sub>) = Σ<sub>i=1</sub><sup>10</sup> R<sub>i</sub>. Dado que r(x<sub>i</sub>, x<sub>j</sub>) = r(R<sub>i</sub>, R<sub>j</sub>) = +1 para cada par de resistores (véase F.1.2.3, Ejemplo 2), se aplica la ecuación de esta nota. Como para cada resistor ∂f/∂x<sub>i</sub> = ∂R<sub>ref</sub>/∂R<sub>i</sub> = 1, y u(x<sub>i</sub>) = u(R<sub>i</sub>) = u(R<sub>s</sub>) (véase F.1.2.3, Ejemplo 2), esa ecuación da para la incertidumbre estándar combinada de R<sub>ref</sub>: u<sub>c</sub>(R<sub>ref</sub>) = Σ<sub>i=1</sub><sup>10</sup> u(R<sub>s</sub>) = 10 × (100 mΩ) = 1 Ω. El resultado u<sub>c</sub>(R<sub>ref</sub>) = [Σ<sub>i=1</sub><sup>10</sup> u²(R<sub>s</sub>)]<sup>1/2</sup> = 0,32 Ω, obtenido con la ecuación (10), es incorrecto, porque no tiene en cuenta que todos los valores calibrados de los diez resistores están correlacionados.</p>
+</div>
+
+<h3>§5.2.4: de dónde sale la correlación</h3>
+<figure>
+  <img src="capturas_gum/gum_5_2_4.png" alt="GUM 5.2.4, correlación por instrumento o patrón común">
+  <figcaption>JCGM 100:2008, §5.2.4, p. 22 (PDF p. 34).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>5.2.4</b> Puede existir una correlación significativa entre dos magnitudes de entrada si en su determinación se utiliza el mismo instrumento de medición, el mismo patrón físico de medición o el mismo dato de referencia que tenga una incertidumbre estándar significativa. Por ejemplo, si cierto termómetro se usa para determinar una corrección por temperatura necesaria para estimar el valor de la magnitud de entrada X<sub>i</sub>, y el mismo termómetro se usa para determinar una corrección por temperatura similar necesaria para estimar la magnitud de entrada X<sub>j</sub>, las dos magnitudes de entrada podrían estar correlacionadas de forma significativa. Sin embargo, si en este ejemplo X<sub>i</sub> y X<sub>j</sub> se redefinen como las magnitudes sin corregir, y las magnitudes que definen la curva de calibración del termómetro se incluyen como magnitudes de entrada adicionales con incertidumbres estándar independientes, la correlación entre X<sub>i</sub> y X<sub>j</sub> desaparece. (Véanse F.1.2.3 y F.1.2.4 para un análisis más detallado.)</p>
+</div>
+
+<h2>3. ¿Y si son errores? La advertencia de la Nota 1</h2>
+<p>La Nota 1 de §5.2.2 advierte que su suma lineal «no debe confundirse con la ley general de propagación de errores». Las dos fórmulas se parecen, pero calculan cosas distintas. La GUM lo explica en §E.3.2.</p>
+
+<figure>
+  <img src="capturas_gum/gum_E_3_2.png" alt="GUM E.3.2, ley de propagación de errores frente a ley de propagación de la incertidumbre">
+  <figcaption>JCGM 100:2008, Anexo E, §E.3.2, p. 55 (PDF p. 67).</figcaption>
+</figure>
+<div class="tr"><b>Traducción (párrafo completo):</b>
+<p><b>E.3.2</b> En la terminología tradicional, la ecuación (E.3) suele llamarse «ley general de propagación de errores», denominación que se aplica mejor a una expresión de la forma Δz = Σ<sub>i=1</sub><sup>N</sup> (∂f/∂w<sub>i</sub>) Δw<sub>i</sub>, donde Δz es la variación de z debida a variaciones (pequeñas) Δw<sub>i</sub> de las w<sub>i</sub> [véase la ecuación (E.8)]. De hecho, es apropiado llamar a la ecuación (E.3) <i>ley de propagación de la incertidumbre</i>, como se hace en esta <i>Guía</i>, porque muestra cómo las incertidumbres de las magnitudes de entrada w<sub>i</sub>, tomadas iguales a las desviaciones estándar de las distribuciones de probabilidad de las w<sub>i</sub>, se combinan para dar la incertidumbre de la magnitud de salida z, si esa incertidumbre se toma igual a la desviación estándar de la distribución de probabilidad de z.</p>
+</div>
+<p class="cm"><b>Nota:</b> la ecuación (E.3) del Anexo E es la misma ley de propagación de la ec. (10) y la ec. (13), escrita con la notación w<sub>i</sub>, z.</p>
+
+<h3>Los errores sí se suman linealmente</h3>
+<p>En Δz = Σ (∂f/∂w<sub>i</sub>)·Δw<sub>i</sub>, cada Δw<sub>i</sub> es un <b>error concreto</b>: un valor con signo, la desviación de esa entrada respecto a su valor verdadero. Si cada entrada se desvía un Δw<sub>i</sub>, el resultado se desvía la suma de esos efectos, cada uno con su signo. En ese sentido la suma lineal es correcta.</p>
+<p>El problema es que <b>en la práctica ese error no se conoce</b>:</p>
+<ul>
+  <li>Si se conoce, se <b>corrige</b> (GUM §3.2.3–3.2.4) y deja de contar como error. Lo que queda es la incertidumbre de la corrección.</li>
+  <li>Si no se conoce, no se puede sumar, porque no hay un número con signo. Solo se sabe cuánto <i>podría</i> valer, es decir, su dispersión (u).</li>
+</ul>
+
+<h3>Por qué el error se suma lineal y la incertidumbre en cuadratura</h3>
+<div class="deriv">
+  <ol>
+    <li>El <b>error</b> del resultado es una suma lineal de los errores de entrada:
+      <span class="step">e = c₁·e₁ + c₂·e₂</span></li>
+    <li>La <b>incertidumbre</b> es la desviación estándar de ese error. La varianza de una suma es:
+      <span class="step">Var(e) = c₁²u₁² + c₂²u₂² + 2·c₁·c₂·r·u₁·u₂</span></li>
+    <li><b>Errores independientes (r = 0):</b> a veces e₁ y e₂ se compensan y a veces se refuerzan. En promedio no se suman completos:
+      <span class="step">u<sub>c</sub> = √(c₁²u₁² + c₂²u₂²) &nbsp;→ cuadratura</span></li>
+    <li><b>El mismo error en ambos (r = +1):</b> es el caso de los resistores, que heredan el error único del patrón. Se refuerzan siempre:
+      <span class="step">u<sub>c</sub> = c₁u₁ + c₂u₂ &nbsp;→ suma lineal</span></li>
+  </ol>
+</div>
+
+<h3>Dónde estaría la confusión</h3>
+<table>
+  <thead><tr><th></th><th>Propagación de errores</th><th>Suma lineal de la GUM <span style="text-transform:none">(r = +1)</span></th></tr></thead>
+  <tbody>
+    <tr><td><b>Qué suma</b></td><td>Errores Δw<sub>i</sub>: valores con signo, en general desconocidos</td><td>Desviaciones estándar c<sub>i</sub>·u(x<sub>i</sub>)</td></tr>
+    <tr><td><b>Cuándo vale</b></td><td>Siempre, como aritmética de primer orden (si el error se conociera)</td><td>Solo con correlación total entre las entradas</td></tr>
+    <tr><td><b>Signos</b></td><td>Cada término con el signo de su error</td><td>Los c<sub>i</sub> conservan su signo. En una diferencia con fuente común (NO₂ = NOx − NO), las contribuciones se restan</td></tr>
+    <tr><td><b>Qué se hace con el resultado</b></td><td>Si el error se conoce, se corrige; no se reporta como incertidumbre</td><td>Es la incertidumbre estándar combinada u<sub>c</sub></td></tr>
+  </tbody>
+</table>
+
+<p>La práctica antigua de <b>peor caso</b> tomaba |Δz|<sub>max</sub> = Σ |∂f/∂w<sub>i</sub>|·|Δw<sub>i</sub>|<sub>max</sub>, sumando límites máximos en valor absoluto. Es una cota, no una incertidumbre estándar. Con entradas independientes sobreestima, porque supone que todos los errores llegan a su máximo y con el mismo signo a la vez.</p>
+
+<div class="answer">
+  <p style="margin:0"><strong>En resumen.</strong> Para un <b>error conocido</b>, la suma lineal es correcta, pero ese error se corrige y no se reporta como incertidumbre. Para la <b>incertidumbre</b>, que describe errores desconocidos, se usa la cuadratura, salvo que todas las entradas compartan el mismo error (r = +1).</p>
+</div>
+
+<footer>
+  Fuente: JCGM 100:2008, <i>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</i>, © JCGM 2008, disponible en bipm.org. Las capturas reproducen extractos breves con fines de capacitación. Las traducciones al español son propias y no oficiales.
+</footer>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  function upd() {
+    const a = parseFloat($('u1').value) || 0, b = parseFloat($('u2').value) || 0, r = parseFloat($('r').value);
+    $('rv').textContent = r.toFixed(2);
+    const lin = Math.abs(a) + Math.abs(b);
+    const rss = Math.sqrt(a * a + b * b);
+    const gum = Math.sqrt(Math.max(0, a * a + b * b + 2 * a * b * r));
+    const max = Math.max(lin, rss, gum, 1e-9);
+    [['lin', lin], ['rss', rss], ['gum', gum]].forEach(([k, v]) => {
+      $('b_' + k).style.width = (100 * v / max) + '%';
+      $('v_' + k).textContent = v.toFixed(3);
+    });
+  }
+  ['u1', 'u2', 'r'].forEach(id => $(id).addEventListener('input', upd));
+  upd();
+})();
+</script>
+</body>
+</html>

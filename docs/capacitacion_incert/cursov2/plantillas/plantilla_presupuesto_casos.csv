@@ -4,7 +4,7 @@
 "analizador_M4","deriva span 24h","SUPUESTO 1% de 120 ppb (spec real: 1%/mes)",1.2,"rectangular",1,Inf
 "analizador_M4","linealidad","±1% FS (200 ppb), rectangular",2,"rectangular",1,Inf
 "analizador_M4","efecto presion","0.36 ppb equivalente, SUPUESTO",0.36,"rectangular",1,Inf
-"analizador_M4","resolucion","0.1 ppb, rectangular (semiancho a=0.05)",0.05,"rectangular",1,Inf
+"analizador_M4","resolucion","0.1 ppb, rectangular (semiancho/2)",0.05,"rectangular",1,Inf
 "analizador_M4","certificado calibr.","U = 1.8 ppb, k = 2, SUPUESTO",1.8,"normal_U_k2",1,Inf
 "patron_M7","repetibilidad","s de 3 ciclos (Tipo A)",0.42,"normal_u",1,2
 "patron_M7","certificado referencia","U(X)=0.5+0.01X ppb @100 -> 1.5, k=2",1.5,"normal_U_k2",1,Inf
@@ -23,3 +23,25 @@
 "en14625_lab_selftest","u_av   promediado","efecto de promediado",0.6,"normal_u",1,Inf
 "en14625_lab_selftest","u_dsc  puertos","muestra vs calibracion",0.5,"normal_u",1,Inf
 "en14625_lab_selftest","u_cg   gas de calibr.","patron de calibracion",3.34,"normal_u",1,Inf
+"analizador_NOx_TipoB","ruido RMS NOx","0.30 ppb RMS, normal",0.3,"normal_u",1,Inf
+"analizador_NOx_TipoB","deriva cero 24h NOx","spec <1 ppb/24h, rectangular",1,"rectangular",1,Inf
+"analizador_NOx_TipoB","deriva span 24h NOx","SUPUESTO 1.5% lectura 24h (spec real 1%FS/semana)",1.5,"rectangular",1,Inf
+"analizador_NOx_TipoB","linealidad NOx","1% FS=2.0 ppb, rectangular",2,"rectangular",1,Inf
+"analizador_NOx_TipoB","H2O SUPUESTO","0.60 ppb EN Anexo F, rectangular",0.6,"rectangular",1,Inf
+"analizador_NOx_TipoB","convertidor SUPUESTO","1.20 ppb EN informativo, rectangular",1.2,"rectangular",1,Inf
+"analizador_NOx_TipoB","certificado SUPUESTO","U=1.8 ppb k=2 SUPUESTO",1.8,"normal_U_k2",1,Inf
+"APNA-370_ficha","APNA reproducibilidad 1%FS","APNA ±1.0%FS=2.0 rectangular",2,"rectangular",1,Inf
+"APNA-370_ficha","APNA deriva cero 1%FS","APNA ±1.0%FS/dia=2.0 rectangular, manual p.104",2,"rectangular",1,Inf
+"APNA-370_ficha","APNA deriva span 1%FS","APNA ±1.0%FS/dia=2.0 rectangular",2,"rectangular",1,Inf
+"APNA-370_ficha","APNA linealidad","APNA ±1.0%FS=2.0 rectangular",2,"rectangular",1,Inf
+"APNA-370_ficha","APNA certificado SUPUESTO","U=1.8 k=2 SUPUESTO",1.8,"normal_U_k2",1,Inf
+"Thermo42i_ficha","42i ruido 0.20ppb","42i 0.20 ppb RMS normal",0.2,"normal_u",1,Inf
+"Thermo42i_ficha","42i deriva cero 0.40ppb","42i <0.40ppb/24h rectangular",0.4,"rectangular",1,Inf
+"Thermo42i_ficha","42i deriva span 1%FS","42i ±1%FS=2.0 rectangular",2,"rectangular",1,Inf
+"Thermo42i_ficha","42i linealidad","42i ±1%FS=2.0 rectangular",2,"rectangular",1,Inf
+"Thermo42i_ficha","42i certificado SUPUESTO","U=1.8 k=2 SUPUESTO",1.8,"normal_U_k2",1,Inf
+"T200_ficha","T200 ruido <0.1ppb","T200 <0.1 RMS normal",0.1,"normal_u",1,Inf
+"T200_ficha","T200 deriva cero 0.5ppb","T200 <0.5ppb/24h rectangular",0.5,"rectangular",1,Inf
+"T200_ficha","T200 deriva span 0.5%FS","T200 <0.5%FS=1.0 rectangular",1,"rectangular",1,Inf
+"T200_ficha","T200 linealidad","T200 1%FS=2.0 rectangular",2,"rectangular",1,Inf
+"T200_ficha","T200 certificado SUPUESTO","U=1.8 k=2 SUPUESTO",1.8,"normal_U_k2",1,Inf

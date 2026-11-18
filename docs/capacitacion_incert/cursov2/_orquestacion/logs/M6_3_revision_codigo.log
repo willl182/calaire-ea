@@ -1,0 +1,21 @@
+Revisión terminada. Corregí el script, lo volví a ejecutar con `python3 -I` y escribí el informe en `_orquestacion/revision_codigo_M6.md`. No hice commits y no toqué otros archivos.
+
+**Verificación del xlsx**
+- Las 14 partes del paquete son XML bien formado.
+- Copié el libro, quité las cachés de las fórmulas y lo recalculé con LibreOffice. Las 279 fórmulas coinciden con las cachés de Python.
+- Controles tras recálculo: 65 OK y 13 REVISAR. Doce son los de Auditoría, que son intencionales. El decimotercero es el punto P1 de abajo.
+- No pude abrir el libro en Excel ni revisar una captura visual.
+
+**Defectos corregidos**
+- **Controles con números literales (el más grave).** Afectaba a 47 controles: `IF(ABS(0.4425-0.4425)<=…)` en lugar de referencias de celda. Ahora usan `=IF(ABS(B2-C2)<=D2,…)`, como pide el diseño.
+- **Comparativa, fila 18.** La cabecera de resultados repetía la de detalle.
+- **Formato condicional de REVISAR.** Estaba definido pero no se aplicaba, y el color del `dxf` estaba mal indicado.
+- **Otros ajustes:** negrita en los controles, estilo de porcentaje en la columna de cambio de Linea, caché de las decisiones de Linea calculada, tema en la columna de README, autofiltro en GPT_Datos, anchos y alturas de fila, y comprobación de nombres de columna del CSV.
+- **Código muerto eliminado:** import sin uso, bucles y expresiones sin efecto, y un control que se sobrescribía.
+
+**Pendientes**
+- **P1 (decisión tuya):** Comparativa L20 da REVISAR. Con los divisores exactos, uc del 42i es 1.8894, mientras que el SOL da 1.890. El SOL redondea u_i intermedios. No corregí el SOL porque el brief pide señalarlo. Puedes dejar el REVISAR como aviso o subir la tolerancia a 0.001 con justificación. Lo segundo contradice la comprobación del diseño que pide OK en los datos de origen.
+- **P2:** las tolerancias muy pequeñas se ven como `0.0000` por el formato del estilo 8.
+- **P3:** tres filas de Auditoría dejan vacía la columna «Acción» por cómo el diseño reparte el texto.
+- **P4:** Linea V usa la tolerancia 0.000001 escrita en la fórmula, como indica el diseño.
+- **P5 y P6:** una nota larga en TipoB D2 eleva la altura de su fila, y las alturas de fila no se han comprobado visualmente.

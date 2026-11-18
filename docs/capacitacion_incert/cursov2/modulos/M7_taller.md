@@ -5,12 +5,12 @@
 - **Duración:** 85 min.
 - **Posición en el curso:** módulo 7 de 7 del recorrido obligatorio; cierre integrador de la jornada de 9 h. M6 NOx se desarrolla antes del taller. M8 Monte Carlo queda como material avanzado opcional fuera de la jornada.
 - **Prerrequisitos:** M1–M6; definición de mensurando; evaluaciones Tipo A y Tipo B; conversión a incertidumbres estándar; coeficientes de sensibilidad; ley de propagación GUM; dependencia y covarianza; incertidumbre combinada y expandida; lectura básica de regresión lineal; modelo diferencial NO₂ = NOx − NO visto en M6.
-- **Materiales:** `cursov2/casos/extracto_kriss_2024.md`; BIPM.QM-K1 protocol v2.1, App. 1; presupuesto parcialmente resuelto; computador con calculadora u hoja de cálculo; lista combinada GUM §7 + QUAM cap. 9.
+- **Materiales:** `cursov2/casos/extracto_kriss_2024.md`; BIPM.QM-K1 protocol v2.1, App. 1; presupuesto parcialmente resuelto; computador con calculadora u hoja de cálculo; lista combinada GUM §7 + QUAM cap. 9; tres filas EPA de M7-05 y ficha de seguimiento de M7-06 (E08/E02 y dataset sintético multipunto).
 - **Modalidad:** trabajo en equipos de dos o tres personas, seguido de revisión cruzada.
-- **Entregable:** presupuesto completado, declaración de resultado, propuesta de validación externa, frase de alcance y respuesta breve de transferencia del método a NOx.
+- **Entregable:** presupuesto completado, declaración de resultado, propuesta de validación externa, frase de alcance, respuesta breve de transferencia a NOx y una fila de validación de datos; ficha de seguimiento contrastada en el cierre.
 - **Relación con la práctica de laboratorio:** este taller y su entregable son **independientes** de la práctica instrumental, que es contenido aparte y no cuenta dentro de las 9 h del curso. El ejercicio con el caso KRISS/BIPM descrito aquí conserva íntegro su rol de cierre evaluado del curso. `practica/E15_presupuesto_hibrido.md` es un **entregable separado y adicional** de la práctica, que aplica el mismo método a evidencia propia; ninguno reemplaza al otro y cada uno se evalúa por su cuenta.
 - **Nivel de trabajo:** 100 nmol mol⁻¹.
-- **Fuentes de los datos:** resultados públicos de BIPM y KRISS. No se emplean datos operativos de organizaciones, redes o esquemas externos.
+- **Fuentes de los datos:** resultados públicos de BIPM y KRISS para el presupuesto; supuestos didácticos explícitos para validación EPA; ejemplos ilustrativos E08 y dataset sintético de `datasets/` para seguimiento. No se emplean datos operativos de organizaciones, redes o esquemas externos.
 
 El mensurando es la fracción de cantidad de sustancia de ozono en aire seco, expresada en mol mol⁻¹ o sus múltiplos. Aunque el valor numérico en nmol mol⁻¹ coincide con ppb, el protocolo indica que ppb y ppbv no son unidades recomendadas (BIPM.QM-K1 protocol v2.1, §4, p. 3). Durante el taller se utiliza **nmol mol⁻¹**.
 
@@ -26,7 +26,7 @@ Al finalizar los 85 minutos, cada participante podrá:
 4. **Calcular** \(u_c(y)\) y \(U=2u_c(y)\), justificando brevemente el uso didáctico de \(k=2\).
 5. **Completar** flujo QUAM/GUM: especificar, identificar, cuantificar, depurar, combinar, expandir, informar y revisar.
 6. **Interpretar y redactar** resultado auditable conforme a GUM §7 y QUAM cap. 9, con mensurando, modelo, estimación, unidad, cobertura, fuentes, condiciones, alcance y limitaciones.
-7. **Proponer** validación externa del presupuesto y transferir en forma breve mismo método al modelo diferencial de NOx.
+7. **Proponer** validación externa del presupuesto, transferir brevemente el método a NOx y distinguir incertidumbre, criterio de calidad y evidencia de validez; relacionar controles y tendencias con revisión del modelo.
 
 ## 3. Guion de exposición con tiempos
 
@@ -74,14 +74,15 @@ Complete además:
 6. Proponga una **validación externa** capaz de comprobar orden de magnitud del presupuesto: comparación posterior al transporte, QC histórico, otra SRP, repetición independiente o evaluación en segundo nivel.
 7. Escriba una frase de **alcance** que indique dónde no aplica resultado.
 8. **Transferencia a NOx, máximo 50 palabras:** para modelo \(c_{NO_2}=(c_{NO_x}-c_{NO})/\eta_c\), indique mensurando, una dependencia que debe tratarse y un dato externo útil para validar presupuesto.
+9. **Validación de datos O₃/NOx, una fila por equipo:** use la tarjeta de M7-05, basada en `USEPA - Appendix D Air Quality Handbook.pdf`, plantillas Ozone y NO₂/NOx/NO, criterios críticos, pp. físicas 5 y 11. Identifique control, frecuencia, criterio, evidencia, acción y periodo potencialmente afectado; separe remisión al CFR de recomendación de la guía. Son referencias estadounidenses de marzo de 2017 para el ejercicio, no obligaciones locales ni sustituto del presupuesto GUM.
 
 ### Tiempo
 
-**24 min reales:** 3 min para leer y ubicar datos; 10 min para completar y comprobar el presupuesto; 4 min para interpretar y redactar; 3 min para validación externa y alcance; 2 min para transferencia a NOx; 2 min para revisión interna.
+**24 min reales:** 2 min para leer y ubicar datos; 9 min para completar y comprobar el presupuesto; 3 min para interpretar y redactar; 2 min para validación externa y alcance; 2 min para transferencia a NOx; 4 min para una fila EPA; 2 min para revisión interna. La tarjeta sustituye parte de la lectura y discusión, no añade tiempo ni mediciones.
 
 ### Resultado esperado
 
-**Una línea:** un presupuesto completado y un informe GUM §7 con \(y\), \(u_c(y)\), \(k=2\), \(U\), cobertura aproximada, covarianza, fuentes e interpretación.
+**Una línea:** presupuesto e informe GUM §7 con \(y\), \(u_c(y)\), \(k=2\), \(U\), cobertura, covarianza y fuentes; una fila EPA resuelta y ficha contrastada de forma formativa, sin alterar la rúbrica de 10 puntos.
 
 Estructura de apoyo:
 
@@ -108,4 +109,4 @@ Errores que deben corregirse antes de entregar: describir el mensurando solo com
 
 ## 6. Cierre y transición
 
-El taller cierra el curso conectando mensurando, fotometría UV, patrón SRP, modelo, datos, covarianza, cobertura e informe en un producto auditable. Como transición a la práctica laboral, cada participante debe aplicar la misma secuencia a sus sistemas: definir, modelar, documentar, propagar, revisar e informar sin copiar componentes que no correspondan al proceso real.
+El taller cierra el curso conectando presupuesto, validación de datos y seguimiento de validez, sin confundirlos. M7-06 distribuye los 13 min en revisión cruzada (6), contraste de filas EPA (3), ficha control/criterio/registro/tendencia/acción/motivo de revisión (3) y cierre (1). La ficha usa E08 y el dataset sintético multipunto con la corrección de E02; frecuencias y criterios remiten al procedimiento aplicable. Respaldo: `BS EN ISO_IEC 17025_2017.pdf`, §§7.6 y 7.7.1, p. física 21; continuación de §7.7 y acciones de §7.7.3, p. física 22. La aplicación exige considerar el alcance del laboratorio; no prescribe un calendario universal. Secuencia transferible: definir, modelar, documentar, propagar, revisar e informar sin copiar componentes ajenos al proceso real.

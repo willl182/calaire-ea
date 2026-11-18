@@ -13,13 +13,15 @@ Mismos de E04; acceso autorizado a configuración o menú de diagnóstico; copia
 ## Procedimiento
 
 1. **Revisión documental, 5 min.** Identificar la definición del canal NO₂ mostrado, el parámetro de eficiencia y la posibilidad de activar/desactivar la corrección.
-2. **Registrar estado encontrado, 5 min.** Fotografiar o transcribir firmware, valor `η_f`, modo y unidades. No cambiar la configuración sin autorización.
+2. **Registrar estado encontrado, 5 min.** Fotografiar o transcribir firmware, valor `η_f`, modo y unidades. Guardar la captura del valor inicial `η_f,0`, que es la referencia para la restauración. No cambiar la configuración sin autorización.
 3. **Cero y NO base, 5 min.** Confirmar cero y NO base estables.
 4. **Nivel GPT, 10 min.** Aplicar `G=100 nmol/mol`. Estabilizar 5 min y registrar cinco medias de 1 min de NO, NOx y NO₂ mostrado.
 5. **Prueba de identidad, 5 min.** Calcular `D=X-N`, `D/η_f` y comparar ambos con el NO₂ mostrado.
-6. **Cambio controlado, 10 min.** Solo si está autorizado, guardar la configuración y cambiar temporalmente `η_f` de 0.970 a 0.950, sin cambiar el gas. Esperar 3 min y registrar cinco medias. Restaurar el valor original inmediatamente.
-7. **Confirmación, 5 min.** Repetir la lectura con el valor restaurado y verificar el retorno.
+6. **Cambio controlado, 10 min.** Solo si está autorizado, guardar la configuración y cambiar temporalmente `η_f` de 0.970 a 0.950, sin cambiar el gas. `0.970` y `0.950` son valores hipotéticos de ensayo para demostrar el efecto del firmware; no son condiciones aceptables de operación. Esperar 3 min y registrar cinco medias. Restaurar `η_f,0` inmediatamente.
+7. **Confirmación, 5 min.** Verificar que `η_f` ha vuelto a `η_f,0` comparando con la captura del paso 2, registrar una captura de la restauración y repetir la lectura con el valor restaurado para comprobar el retorno.
 8. **Documentación, 5 min.** Declarar el modelo correcto para exportación cruda y para pantalla.
+
+**Vía alternativa:** si el firmware no permite cambiar `η_f`, no se modifica el instrumento. Calcular offline sobre los datos crudos de NO y NOx `D/0.970` y `D/0.950`, comparar con el NO₂ mostrado para determinar qué modelo (H0 o H1) aplica el firmware, y registrar como limitación que el efecto del cambio de `η_f` no se verificó en pantalla.
 
 **Duración:** 50 min.
 

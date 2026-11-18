@@ -1,0 +1,15 @@
+Revisión de `presentacion_SOL_M5.md` terminada. El PPTX compila sin avisos de pandoc y tiene 50 diapositivas (portada + 49). El informe de cambios está en `_orquestacion/revision_redaccion_M5.md`. No hice commits.
+
+**Cambios principales**
+- **Tabla rota:** en "Decisión por puntos", `$|d|$` dentro de una celda rompía la tabla. Lo cambié por `$\lvert d\rvert$`.
+- **LaTeX:** quité una línea suelta `eq` y reemplacé `\boxed{\text{…}}` por texto en negrita en el resultado final.
+- **Diapositivas:** la "Matriz de cobertura" (62 palabras) quedó en dos diapositivas. Tres tablas seguidas de un párrafo de unidades se partían en diapositivas de continuación; moví cada párrafo antes de su tabla. Así pasamos de 53 a 50.
+- **Redacción:** corregí "residuales" → "residuos", una frase rota sobre los residuos a 180 nmol/mol, y la explicación del centrado en GUM, que ahora sigue la fuente (§7). También ajusté algunas frases de estilo.
+
+**Números:** los contrasté con `modulos/soluciones/SOL_M5.md` y coinciden. Quedan dos puntos sin cambiar:
+- El SOL da 0.758840 % para el punto de 180 nmol/mol. Con los valores sin redondear sale 0.758841 %. Lo dejé igual a la fuente; conviene decidir cuál corregir.
+- El brief da `s_res` del ciclo 3 = 0.522570, pero el SOL y la presentación dan 0.522569. Mantuve 0.522569 y el brief debería corregirse.
+
+**Densidad:** ninguna diapositiva supera 45 palabras, las tablas tienen como máximo 4 filas, todas las diapositivas tienen `::: notes` con Fuente y no hay separadores `---` en el cuerpo.
+
+No revisé visualmente el PPTX en PowerPoint; las fórmulas salen como OMML y solo verifiqué la estructura.

@@ -1,0 +1,6 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Claude Code doesn't recognize the model "gpt-6.1-sol", so it assumes a context window of 200k tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+[claude-code:unrecognized_model] {"model":"gpt-6.1-sol","query_source":"generate_session_title"}
+Creado **`_orquestacion/diseno_memoria_M7.md`** con el diseño de ocho hojas, rangos y columnas, entradas, fórmulas Excel exactas, referencias SOL y tolerancias, estilos y colores, Auditoria, README y pruebas de aceptación.
+
+Se inspeccionaron las memorias M4 y M3 y se verificaron numéricamente los resultados principales y las diferencias E02. No se modificaron otros archivos ni se hicieron commits.

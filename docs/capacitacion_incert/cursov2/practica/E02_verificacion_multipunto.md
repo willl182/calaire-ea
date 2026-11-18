@@ -1,8 +1,8 @@
-# E02 — Verificación multipunto O₃, tres ciclos
+# E02 — Verificación multipunto O₃, tres ciclos (ciclo 1 en P1)
 
 Enlaza con **M5** (calibración multipunto, deriva y verificación). Alimenta `u_r`, residual local y precisión intermedia de **E15**.
 
-**Prerrequisito de agenda:** en `P0_agenda_practica.md`, **E11 (versión mínima, 30 min) se ejecuta antes de E02**, dentro de P1, para fijar con evidencia propia la espera mínima de estabilización usada en el paso 7 de este protocolo. No se usa la constante de tiempo del manual como sustituto.
+**Prerrequisito de agenda:** en `P0_agenda_practica.md`, **E11 (versión mínima, 30 min) se ejecuta antes de E02**, dentro de P1, para fijar con evidencia propia la espera `t_estab` usada en el paso 7 de este protocolo. No se usa la constante de tiempo del manual como sustituto.
 
 ## Objetivo y componente ilustrado
 
@@ -19,16 +19,18 @@ Patrón certificado y UUT en paralelo desde el mismo distribuidor; calibrador co
 3. Purgar 10 min con aire cero.
 4. Acondicionar 20 min a 180 nmol/mol.
 5. Volver a cero y esperar estabilidad.
-6. Ejecutar tres ciclos independientes, cada uno con cero previo, seis niveles y cero posterior:
+6. Ejecutar tres ciclos independientes, cada uno con cero previo, seis niveles y cero posterior (8 puntos por ciclo). **En P1 se ejecuta el ciclo 1 completo; los ciclos 2–3 van en una sesión posterior** (ver `P0_agenda_practica.md`), con la misma secuencia:
    - Ciclo 1 ascendente: `0, 20, 40, 70, 100, 140, 180, 0`.
    - Ciclo 2 descendente: `0, 180, 140, 100, 70, 40, 20, 0`.
    - Ciclo 3 pseudoaleatorio fijo: `0, 70, 180, 20, 140, 40, 100, 0`.
-7. En cada cambio, purgar al menos tres constantes de tiempo del sistema, nunca menos de 3 min. Luego aplicar el criterio de estabilidad común.
+7. En cada cambio, aplicar la regla de estabilización única (`checklist_montaje_seguridad.md` §5): espera `t_estab` (8 min por defecto, medido en E11) y después criterio de estabilidad sobre las cinco medias.
 8. Después de la estabilidad, registrar cinco medias consecutivas de 1 min de patrón y UUT. El resultado del punto es la media de los cinco valores; conservar los cinco.
-9. Entre ciclos, mantener aire cero 10 min y confirmar cero estable. No ajustar el UUT.
+9. Entre ciclos, mantener aire cero 10 min y confirmar cero estable con la regla de estabilización única (`checklist_montaje_seguridad.md` §5). No ajustar el UUT.
 10. Si un punto falla la estabilidad después de 15 min, registrarlo como no estable y revisar el montaje antes de repetir. No eliminarlo silenciosamente.
 
-**Tiempo:** 55–70 min por ciclo; total 3–3.5 h.
+**Tiempo:** cada punto = `t_estab` 8 min + 5 medias de 1 min = 13 min; un ciclo = 8 puntos × 13 = **104 min** (la purga mínima de 3 min queda dentro de `t_estab`).
+- **Ciclo 1 en P1:** preparación 35 min (fugas 5, purga 10, acondicionamiento 20) + 104 + purga final 10 ≈ **150 min** (150–160 con margen).
+- **Ciclos 2–3 en sesión posterior:** preparación 35 + 2 × 104 + 10 min de cero entre ciclos + purga final 10 ≈ **265 min**. Los tres ciclos completos (~350 min de medida) no caben en 180–210 min; por eso P1 incluye solo el ciclo 1.
 
 ## Tabla de registro
 
@@ -117,7 +119,7 @@ Para practicar la rama de rechazo (defecto D8: el dataset sintético de M5 es to
 - Para `X≤50`: `|d|≤1.5 nmol/mol`.
 - Para `X>50`: `|100d/X|≤3.1 %`.
 - Pendiente por ciclo: `0.97–1.03`. Intercepto: `−3 a +3 nmol/mol`.
-- `s` de pendientes `<0.0075`; `s` de interceptos `<1.00 nmol/mol`.
+- `s` de pendientes `<0.0075`; `s` de interceptos `<1.00 nmol/mol`. Estas dos métricas requieren los ciclos 1–3; con un solo ciclo, E15 las declara como pendientes.
 - Residuos sin curvatura ni tendencia temporal. Un punto no estable invalida la decisión hasta investigar.
 - La aceptación no incorpora automáticamente la incertidumbre del patrón; la regla de decisión real debe estar definida por el sistema de calidad.
 

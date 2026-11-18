@@ -50,26 +50,26 @@ u_c^2(y)=\frac{u_X^2+u_N^2-2\rho u_Xu_N}{\eta^2}+\left(\frac{X-N}{\eta^2}\right)
 
 ## Ejemplo numérico trabajado
 
-Entradas mixtas de dos experimentos distintos: `X=205.0, N=200.0` son un punto de la titulación GPT de **E04** (par NOx/NO observado a un nivel de la escalera), mientras que `ρ=0.70`, `u_X=1.2` y `u_N=1.0` provienen de la serie de covarianza medida en **E03** (que se ejecuta a concentración de NO estable, no necesariamente en el mismo punto de E04). Esta combinación es una simplificación didáctica: en un presupuesto real, las incertidumbres de canal deben corresponder al mismo nivel y condiciones del par `(X,N)` usado, o declararse explícitamente como una extrapolación. `η=0.970, u_η=0.010` provienen de **E04**. `cov(X,N)=0.84`. `y=5.0/0.970=5.1546 nmol/mol`.
+Todas las entradas provienen de la serie de **E03** (NO≈200 nmol/mol, sin NO₂ añadido, es decir, al mismo nivel donde se mide la covarianza): `X̄=200.42`, `N̄=199.98`, `u_X=1.20`, `u_N=1.00`, `ρ=0.70`, `cov(X,N)=0.840`. De **E04** se toma `η=0.970, u_η=0.010`, valor global del convertidor; E04 no define η por nivel, así que se aplica como factor común. Como el nivel de E03 no lleva NO₂ añadido, `y` es la respuesta diferencial de blanco expresada como NO₂ equivalente: el ejemplo ilustra el cálculo y no es una verificación frente a NO₂ de referencia. `y=(200.42-199.98)/0.970=0.4536 nmol/mol`.
 
-Coeficientes: `c_X=1/0.970=1.03093`, `c_N=-1.03093`, `c_η=-5/0.970²=-5.31406`.
+Coeficientes: `c_X=1/0.970=1.03093`, `c_N=-1.03093`, `c_η=-(X̄-N̄)/η²=-0.44/0.9409=-0.46764`.
 
-Varianza de canales: `1.03093²(1.2²+1.0²)-2(1.03093²)(0.84)=0.8077`. Varianza por eficiencia: `(5.31406)²(0.010)²=0.00282`.
+Varianza de canales: `1.03093²(1.2²+1.0²-2·0.84)=1.03093²·0.76=0.8077`. Varianza por eficiencia: `(0.46764)²(0.010)²=0.0000219`.
 
 \[
-u_c=\sqrt{0.8077+0.00282}=0.9003\ \mathrm{nmol/mol},\qquad U_{k=2}=1.801\ \mathrm{nmol/mol}.
+u_c=\sqrt{0.8077+0.0000219}=0.8988\ \mathrm{nmol/mol},\qquad U_{k=2}=1.798\ \mathrm{nmol/mol}.
 \]
 
-Sin covarianza: `u_c=√[(1.2²+1.0²)/0.970²+0.00282]=1.611 nmol/mol`.
+Sin covarianza: `u_c=√[(1.2²+1.0²)/0.970²+0.0000219]=1.610 nmol/mol`.
 
-El MCM con normal bivariada y `η` normal truncada debe producir aproximadamente media 5.155 nmol/mol, `u` 0.90 nmol/mol e intervalo 95 % cercano a `[3.39, 6.92] nmol/mol`; los valores exactos dependen de la semilla y la distribución de `η`.
+MCM con el script R de abajo (`set.seed(20260826)`, `B=10⁶`, ejecutado): media 0.4535 nmol/mol, `u` 0.899 nmol/mol, cuantiles 2.5 %/50 %/97.5 % = −1.312/0.4545/2.216, intervalo 95 % `[−1.31, 2.22] nmol/mol`. Frente a la GUM la diferencia en `u` es 0.03 %, dentro del 2 % del criterio. Diagnóstico con `ρ=0`: `u=1.611 nmol/mol`, intervalo `[−2.71, 3.61]`.
 
 Código R mínimo:
 
 ```r
 set.seed(20260826)
 B <- 1e6
-mu <- c(X = 205, N = 200)
+mu <- c(X = 200.42, N = 199.98)
 Sigma <- matrix(c(1.2^2, 0.84, 0.84, 1.0^2), 2, 2)
 L <- chol(Sigma)
 z <- matrix(rnorm(2 * B), ncol = 2)
@@ -86,6 +86,7 @@ c(media = mean(y), u = sd(y), quantile(y, c(0.025, 0.5, 0.975)))
 ## Criterios de aceptación
 
 - Matriz de covarianza válida y fuente de `ρ` trazable a E03.
+- Para un resultado defendible, `ρ`, `u_X` y `u_N` deben medirse al nivel de NO₂ que se va a reportar. Si se combinan con un nivel de E04 distinto, el cálculo se etiqueta como demostración; el ejemplo usa el nivel de E03 (sin NO₂ añadido) y por eso también se etiqueta así.
 - Distribución de `η` respeta el dominio físico y la evidencia de E04.
 - Resultado estable: duplicar sorteos cambia media, `u` y límites <0.5 %.
 - MCM y GUM compatibles dentro de 2 % para el caso casi lineal; una diferencia mayor exige revisar no linealidad, truncamiento o código.

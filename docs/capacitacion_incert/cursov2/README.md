@@ -6,7 +6,15 @@ Desarrollado según `../plan_desarrollo_contenido.md` y diseño local `diseno_cu
 
 ## Correspondencia documental
 
-Cada sesión M1–M8 conserva su libreto principal en `modulos/` y cada unidad temporal de exposición tiene un archivo Markdown individual en `paginas/`. Los módulos funcionan como índice y contexto; las páginas contienen el texto dictable, el minutaje y los apoyos de cada página/diapositiva. No hay fuentes independientes PPT/PPTX/ODP en esta versión: el HTML es un artefacto derivado. El inventario completo, incluidas las excepciones E10/E12/E13 y M8 sin solucionario, está en [`control_documental_md.md`](control_documental_md.md).
+La fuente canónica del texto dictable es `paginas/`: cada página conserva su minutaje y apoyos; `modulos/` aporta libreto, contexto e índice. `slides/entrega_revisada/` contiene fuentes Markdown de presentaciones y sus PPTX derivados; `global/` es una copia aplanada de las páginas para consulta. El HTML completo se genera a partir de las fuentes Markdown y es un artefacto derivado, no una fuente editable. Flujo documental: `paginas/` → `slides/entrega_revisada/` (fuentes MD → PPTX derivados) → `global/` (copia aplanada) → HTML (derivado). Las presentaciones complementarias, memorias de cálculo y materiales de consulta se inventarían más abajo. El inventario completo, incluidas las excepciones E10/E12/E13 y M8 sin solucionario, está en [`control_documental_md.md`](control_documental_md.md).
+
+**Convención de unidades:** se usa `nmol/mol` en el texto del curso; `ppb` se conserva solo al citar fichas de fabricante, tal como aparece en ellas.
+
+## Presentación remota
+
+`curso_remoto_sesion1.html` es la vista autocontenida y lista para compartir en pantalla de la primera sesión remota (M1–M3). Reorganiza el contenido técnico y los solucionarios existentes como un recorrido lineal con navegación por teclado, respuestas revelables, diagramas, cálculos completos y tablas resueltas. No requiere pizarra, hojas de trabajo, software estadístico ni apertura de archivos externos durante la exposición.
+
+El paquete `curso_paquete_completo.html` se conserva como documento maestro para instructor, control documental, práctica y reproducibilidad; no es la vista recomendada para impartir la sesión remota.
 
 ## Alcance del curso y del material práctico
 
@@ -62,10 +70,19 @@ Secuencia QUAM transversal: **especificar, identificar, cuantificar, depurar, co
 | `scripts/` | Demostración opcional M8 de Monte Carlo para Beer–Lambert |
 | `casos/` | Extracto BIPM.QM-K1 / KRISS 2024 para M7 (validación externa) |
 | `modulos/` | Libretos y contexto M1–M7 obligatorios + M8 opcional; cada sección de guion enlaza sus páginas |
-| `paginas/` | 39 archivos Markdown, uno por página/diapositiva temporal del libreto M1–M8; fuente canónica de la exposición |
-| `modulos/soluciones/` | Solucionarios M1–M7; M8 es demostración sin solucionario separado |
+| `paginas/` | 40 archivos Markdown, uno por página/diapositiva temporal del libreto M1–M8; fuente canónica del texto dictable (M6 tiene 5 páginas) |
+| `slides/entrega_revisada/` | Fuentes Markdown de diapositivas M1–M7 y presentaciones complementarias; PPTX derivados |
+| `global/` | Copia aplanada de las páginas canónicas |
+| `modulos/soluciones/` | Solucionarios M1–M7, incluidos `SOL_M3_plus.md` y `SOL_M6_TipoB_NOx.md`; M8 es demostración sin solucionario separado |
 | `practica/` | Contenido práctico de laboratorio, aparte de las 9 h del curso: agenda (`P0_agenda_practica.md`), un protocolo por experimento (`E0x_*.md`), hoja de registro de campo genérica y checklist de montaje y seguridad |
 | `control_documental_md.md` | Inventario de sesiones, libretos, páginas, prácticas y excepciones documentales |
+
+### Material complementario inventariado
+
+- **Solucionarios y presentaciones:** `modulos/soluciones/SOL_M3_plus.md`, `modulos/soluciones/SOL_M6_TipoB_NOx.md`; `presentacion_SOL_M3.md`, `presentacion_SOL_M3_plus.md` y `presentacion_SOL_M4.md`.
+- **Fuentes Markdown de diapositivas:** M1–M7 y `slides/entrega_revisada/comparacion_directa_analizadores_M4.md`; los PPTX correspondientes son derivados.
+- **Memorias de cálculo:** `memoria_calculo_M2.md`, `memoria_calculo_M3.xlsx` y `memoria_calculo_M4.xlsx`.
+- **Comparación y sesión remota:** `comparacion_49iPS_Sabio2030.md` (con PPTX derivado) y `curso_remoto_sesion1.html`.
 
 ## Fuentes troncales
 

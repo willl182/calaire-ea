@@ -4,7 +4,7 @@ Enlaza con **M6** como experimento independiente. Mide la cinética real de form
 
 ## Objetivo
 
-Medir el artefacto de formación de NO₂ por reacción NO+O₃ durante la residencia externa e interna; comparar tres configuraciones y validar el cálculo cinético.
+Medir el artefacto de formación de NO₂ por reacción NO+O₃ durante la residencia externa e interna; comparar tres configuraciones y validar el cálculo cinético. El objetivo es caracterizar el artefacto de formación de NO₂ en línea: las condiciones (NO 180 y O₃ 90 nmol/mol, residencias largas) lo exageran deliberadamente. El ensayo no aprueba ninguna línea como configuración rutinaria.
 
 ## Instrumentos
 
@@ -67,4 +67,4 @@ Si NO₂ de entrada es 20 nmol/mol, las salidas cinéticas ideales serían 38.45
 
 ## Seguridad
 
-Mezcla NO+O₃ forma NO₂ tóxico. Extracción y destructor de O₃ obligatorios. No calentar la línea sin control de temperatura y material compatible. Desactivar O₃ primero, purgar completamente y después cerrar NO. No desconectar la línea caliente o presurizada.
+Mezcla NO+O₃ forma NO₂ tóxico. Requisito previo a generar la mezcla: confirmar que el montaje puede generar y evacuar la mezcla de forma segura (venteo a extracción o destructor, bypass activo y prueba de fugas), siguiendo `checklist_montaje_seguridad.md` §2 y §3. Extracción y destructor de O₃ obligatorios. No calentar la línea sin control de temperatura y material compatible. Desactivar O₃ primero, purgar completamente y después cerrar NO. No desconectar la línea caliente o presurizada.

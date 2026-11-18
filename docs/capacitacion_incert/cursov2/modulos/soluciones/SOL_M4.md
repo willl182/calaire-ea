@@ -30,59 +30,187 @@ p_i=100\frac{u_i^2(y)}{u_c^2(y)}.
 
 ### 2. Conversión de cada entrada
 
+La transformación no se hace directamente desde la especificación hasta el
+resultado final. Para cada fila se conserva esta cadena:
+
+\[
+\boxed{\text{dato original}\rightarrow a_i\rightarrow u(x_i)
+\rightarrow u_i(y)=|c_i|u(x_i)\rightarrow u_i^2(y)\rightarrow p_i}
+\]
+
+donde $a_i$ es el semiancho del intervalo cuando aplica, $u(x_i)$ es la
+incertidumbre estándar de la entrada, $u_i(y)$ es su contribución estándar al
+mensurando, $u_i^2(y)$ es su aporte a la varianza y
+
+\[
+p_i=100\frac{u_i^2(y)}{\sum_j u_j^2(y)}.
+\]
+
+En este ejercicio todas las entradas ya están expresadas en ppb equivalentes y
+$c_i=1$. Por ello $u_i(y)$ tiene el mismo valor numérico que $u(x_i)$,
+pero se muestran ambos pasos para no ocultar la propagación. Los porcentajes se
+calculan al final con \(\sum_j u_j^2(y)=3.0632\ \text{ppb}^2\).
+
 1. **Ruido RMS**
 
+   La cifra RMS ya representa una desviación estándar bajo las condiciones
+   declaradas; por tanto, su divisor es 1:
+
    \[
-   u_1=0.25\ \text{ppb}.
+   0.25\ \text{ppb RMS}
+   \rightarrow u(x_1)=\frac{0.25}{1}=0.2500\ \text{ppb},
+   \]
+
+   \[
+   u_1(y)=|1|(0.2500)=0.2500\ \text{ppb},
+   \qquad
+   u_1^2(y)=(0.2500)^2=0.0625\ \text{ppb}^2,
+   \]
+
+   \[
+   p_1=100\frac{0.0625}{3.0632}=2.04\%.
    \]
 
 2. **Deriva de cero en 24 h**, límite de 1.0 ppb, rectangular
 
+   El valor informado es el semiancho \(a_2=1.0\ \text{ppb}\) del intervalo
+   \([-1.0,+1.0]\ \text{ppb}\):
+
    \[
-   u_2=\frac{1.0}{\sqrt3}=0.5774\ \text{ppb}.
+   \pm1.0\ \text{ppb}
+   \rightarrow u(x_2)=\frac{a_2}{\sqrt3}
+   =\frac{1.0}{\sqrt3}=0.5774\ \text{ppb},
+   \]
+
+   \[
+   u_2(y)=|1|(0.5774)=0.5774\ \text{ppb},
+   \qquad
+   u_2^2(y)=\left(\frac{1.0}{\sqrt3}\right)^2
+   =\frac{1.0^2}{3}=0.3333\ \text{ppb}^2,
+   \]
+
+   \[
+   p_2=100\frac{0.3333}{3.0632}=10.88\%.
    \]
 
 3. **Deriva de span en 24 h**, entrada precargada como 1 % de la lectura de 120 ppb, rectangular
 
+   Primero se transforma el porcentaje en un límite absoluto. Ese límite es el
+   semiancho de un intervalo rectangular:
+
    \[
-   a_3=0.01(120\ \text{ppb})=1.2\ \text{ppb},
+   1\%\ \text{de la lectura}
+   \rightarrow a_3=\frac{1}{100}(120)=1.2\ \text{ppb},
    \]
 
    \[
-   u_3=\frac{1.2}{\sqrt3}=0.6928\ \text{ppb}.
+   u(x_3)=\frac{a_3}{\sqrt3}
+   =\frac{1.2}{\sqrt3}=0.6928\ \text{ppb},
+   \]
+
+   \[
+   u_3(y)=|1|(0.6928)=0.6928\ \text{ppb},
+   \qquad
+   u_3^2(y)=\frac{1.2^2}{3}=0.4800\ \text{ppb}^2,
+   \]
+
+   \[
+   p_3=100\frac{0.4800}{3.0632}=15.67\%.
    \]
 
 4. **Linealidad**, 1 % de la escala completa de 200 ppb, rectangular
 
+   Aquí el porcentaje se aplica a la escala completa, no a la lectura de
+   120 ppb:
+
    \[
-   a_4=0.01(200\ \text{ppb})=2.0\ \text{ppb},
+   1\%\ \text{FS}
+   \rightarrow a_4=\frac{1}{100}(200)=2.0\ \text{ppb},
    \]
 
    \[
-   u_4=\frac{2.0}{\sqrt3}=1.1547\ \text{ppb}.
+   u(x_4)=\frac{a_4}{\sqrt3}
+   =\frac{2.0}{\sqrt3}=1.1547\ \text{ppb},
+   \]
+
+   \[
+   u_4(y)=|1|(1.1547)=1.1547\ \text{ppb},
+   \qquad
+   u_4^2(y)=\frac{2.0^2}{3}=1.3333\ \text{ppb}^2,
+   \]
+
+   \[
+   p_4=100\frac{1.3333}{3.0632}=43.53\%.
    \]
 
 5. **Efecto de presión**, límite equivalente de 0.36 ppb, rectangular
 
+   La conversión física de presión a ppb ya viene incorporada en el dato del
+   ejercicio. Solo queda estandarizar el límite bilateral:
+
    \[
-   u_5=\frac{0.36}{\sqrt3}=0.2078\ \text{ppb}.
+   \pm0.36\ \text{ppb}
+   \rightarrow a_5=0.36\ \text{ppb}
+   \rightarrow u(x_5)=\frac{0.36}{\sqrt3}=0.2078\ \text{ppb},
+   \]
+
+   \[
+   u_5(y)=|1|(0.2078)=0.2078\ \text{ppb},
+   \qquad
+   u_5^2(y)=\frac{0.36^2}{3}=0.0432\ \text{ppb}^2,
+   \]
+
+   \[
+   p_5=100\frac{0.0432}{3.0632}=1.41\%.
    \]
 
 6. **Resolución**, incremento de 0.1 ppb tratado como intervalo de redondeo, con semiancho de 0.05 ppb y PDF rectangular
 
+   En esta fila hay dos divisiones distintas: primero se obtiene el semiancho
+   del intervalo de redondeo y después se estandariza la PDF rectangular:
+
    \[
-   a_6=\frac{0.1}{2}=0.05\ \text{ppb},
+   \Delta=0.1\ \text{ppb}
+   \rightarrow a_6=\frac{\Delta}{2}=\frac{0.1}{2}=0.05\ \text{ppb},
    \]
 
    \[
-   u_6=\frac{0.05}{\sqrt3}=0.0289\ \text{ppb}.
+   u(x_6)=\frac{a_6}{\sqrt3}
+   =\frac{0.05}{\sqrt3}
+   =\frac{0.1}{2\sqrt3}=0.0289\ \text{ppb},
+   \]
+
+   \[
+   u_6(y)=|1|(0.0289)=0.0289\ \text{ppb},
+   \qquad
+   u_6^2(y)=\frac{0.05^2}{3}=0.000833\ \text{ppb}^2,
+   \]
+
+   \[
+   p_6=100\frac{0.000833}{3.0632}=0.027\%.
    \]
 
 7. **Certificado de calibración**, \(U=1.8\) ppb y \(k=2\)
 
+   El certificado ya declara una incertidumbre expandida. No se asigna otra
+   PDF: se recupera la incertidumbre estándar usando su factor de cobertura:
+
    \[
-   u_7=\frac{U}{k}=\frac{1.8}{2}=0.9000\ \text{ppb}.
+   U=1.8\ \text{ppb},\ k=2
+   \rightarrow u(x_7)=\frac{U}{k}=\frac{1.8}{2}=0.9000\ \text{ppb},
    \]
+
+   \[
+   u_7(y)=|1|(0.9000)=0.9000\ \text{ppb},
+   \qquad
+   u_7^2(y)=(0.9000)^2=0.8100\ \text{ppb}^2,
+   \]
+
+   \[
+   p_7=100\frac{0.8100}{3.0632}=26.44\%.
+   \]
+
+Como control aritmético, la suma de los porcentajes sin redondear es 100 %.
 
 ### 3. Presupuesto, contribuciones y ranking
 
@@ -101,7 +229,19 @@ El ranking es matemático: ordena las contribuciones incluidas, pero no demuestr
 
 ### 4. Incertidumbre estándar combinada, expandida y relativa
 
-Sustituyendo en la combinación cuadrática:
+Antes de extraer la raíz, se suman las siete **varianzas**, no las siete
+incertidumbres estándar:
+
+\[
+\begin{aligned}
+\sum_i u_i^2(y)
+&=0.0625+0.3333+0.4800+1.3333\\
+&\quad+0.0432+0.000833+0.8100\\
+&=3.0632\ \text{ppb}^2.
+\end{aligned}
+\]
+
+Sustituyendo los valores no redondeados en la combinación cuadrática:
 
 \[
 \begin{aligned}
@@ -155,7 +295,9 @@ Mensurando: fracción molar de O3 en aire seco a la salida del sistema de acondi
 └─ Referencia/calibración: certificado
 ```
 
-Cada fila debe enlazarse a una rama; ramas sin evidencia se marcan como vacío. Clasificación de calidad:
+**Representatividad (pregunta M4-05):** no. El presupuesto cubre la concentración en celda, en aire seco y promediada durante 60 s; no demuestra por sí solo la incertidumbre en el lugar y periodo ambiental de interés. La línea externa puede perder O₃ o modificar la muestra; la ubicación y los intervalos observados pueden no representar ese lugar/periodo. Se requiere evidencia de transmisión, selección del punto y cobertura temporal, ampliando modelo y presupuesto cuando corresponda. Más repeticiones solo reducen el componente aleatorio compatible e independiente: no corrigen pérdidas ni selección inadecuada del muestreo. La representatividad ambiental completa queda fuera del alcance instrumental de este caso.
+
+Cada fila se enlaza a una rama; los vacíos se marcan. Clasificación de calidad:
 
 | Fila | Calidad actual | Cobertura principal | Reemplazo recomendado |
 |---|---|---|---|
@@ -209,7 +351,19 @@ La sensibilidad mínima del APOA-370 es 0.5 ppb expresada como \(2\sigma\) para 
 1\sigma=\frac{0.5\ \text{ppb}}{2}=0.25\ \text{ppb}.
 \]
 
-Ese valor coincide numéricamente con el ruido de 0.25 ppb RMS del 49i, pero las denominaciones y condiciones no son idénticas: el 49i vincula su ruido a un promedio de 60 s. La coincidencia numérica no autoriza a declarar equivalencia metrológica. No se calcula un total del APOA-370 porque la ficha no resuelve pertinencia, independencia, correlaciones ni posibles solapamientos.
+La coincidencia con el ruido del 49i no demuestra equivalencia: este declara un promedio de 60 s. No se calcula total del APOA-370 sin resolver condiciones, pertinencia y solapamientos.
+
+**Contraste laboratorio/campo y periodo de promedio (M4-05).** Los anexos F/G de EN 14625:2012 son informativos. F.2 conserva el enfoque de laboratorio de E.5, pero usa influencias reales del sitio cuando es posible; el presupuesto Tipo B de este ejercicio no sustituye esa evaluación de campo.
+
+| Qué cambia | F: horario, 120 nmol/mol | G: promedio de 8 h, 60 nmol/mol |
+|---|---|---|
+| Repetibilidad y reproducibilidad | Se selecciona la mayor entre repetibilidad al nivel y reproducibilidad de campo, sin sumarlas | Se reducen según G.3 y las horas válidas; G.4 usa **6 valores horarios válidos**, con los supuestos de independencia correspondientes |
+| Nivel y respuesta | Promediación instrumental, falta de ajuste, influencias, gas de calibración y puertos se evalúan al nivel horario | Se recalculan al nuevo nivel; la promediación instrumental sigue su modelo, no equivale a dividir ruido por √6 |
+| Efectos persistentes | Deriva de cero: **u=0.32 nmol/mol**; gas cero: **u=0.60 nmol/mol** | Ambos valores permanecen; la deriva de span depende del nivel y no desaparece al promediar |
+
+**Demostrar desempeño no equivale a evaluar la incertidumbre de cada promedio real.** G.1 distingue ambos propósitos: el promedio real exige registros de datos válidos, dependencias, condiciones y calibración propios. No se divide todo el presupuesto por √6 ni se convierte el objetivo europeo en obligación local. Para O₃, G trata 8 h; el contraste horario/anual corresponde al caso NO₂ de M6.
+
+Fuentes verificadas: `BS EN 14625_2012.pdf`, F.1–F.2, p. física 77; F.4, p. 84; G.1, p. 85; G.3, ecuaciones G.4–G.5, pp. 86–87, y G.17–G.22, pp. 92–93; G.4, p. 94. Lectura de apoyo dentro del bloque existente, sin actividad ni tiempo adicionales.
 
 ## 3. Resultado final destacado
 

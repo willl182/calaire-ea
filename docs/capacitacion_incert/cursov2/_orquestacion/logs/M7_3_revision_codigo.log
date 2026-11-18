@@ -1,0 +1,22 @@
+Revisé `generar_memoria_M7.py`, corregí los defectos claros, lo volví a ejecutar con `python3 -I` y verifiqué el xlsx. El informe está en `_orquestacion/revision_codigo_M7.md`. No hice commits ni toqué otros archivos.
+
+**Corregido en el script:**
+- **Estilos desalineados con el diseño (el más grave).** Las celdas de evidencia salían amarillas con formato de porcentaje, las fórmulas en General y el control sin negrita. Reemplacé `styles_xml()` por una tabla explícita con los IDs 0–12 del diseño.
+- **`dxf` del formato condicional inválido.** Tenía `fill` antes que `font`, y el relleno estaba en `fgColor` en lugar de `bgColor`.
+- **Comprobación de la pendiente sin efecto.** `if 1.003 == 0` comprobaba un literal. Ahora `CERT_M` y `CERT_B` se definen una vez y se usan en la comprobación, en la caché, en B28/B29 y en la columna J.
+- **Estilo de "Cifras significativas U"** (`Reporte!B6`), que debía ser entero.
+- **Caché de la suma de la rúbrica** escrita a mano; ahora se calcula.
+- **Código muerto y validación.** Quité `re` y una variable sin uso, y uso `ElementTree` para comprobar que el XML de cada parte está bien formado antes de escribir.
+
+**Verificado:**
+- Las 133 fórmulas tienen caché. Recalculé los 31 controles `ABS` a partir de los valores guardados: todos dan OK.
+- Recalculé el libro con LibreOffice en un directorio temporal: no hay errores de fórmula. Los dos "REVISAR" que aparecen son texto de la hoja README.
+- Valores clave frente al SOL: u(x)=0.404554, u_c=0.619125, U=1.23825, reporte (100.1 ± 1.2) nmol/mol. Las tres diferencias E02 caen dentro de tolerancia.
+- No hay ciclos de referencia, las entradas son valores, la covarianza conserva su signo y los porcentajes se guardan como fracción.
+- El script solo usa la biblioteca estándar.
+
+**Pendiente (sin corregir):**
+- El generador escribe siempre `"OK"` como caché de los controles. Hoy es correcto, pero no se recalcula si cambia una entrada.
+- Varias cachés numéricas están escritas a mano. Coinciden con los cálculos, pero no se derivan de ellos.
+- Si falla la validación XML, queda un `.xlsx` incompleto, porque la comprobación ocurre con el zip ya abierto.
+- No probé el libro en Excel. Las alturas de fila y el comportamiento de `TEXT(...,"0.0")` con la configuración regional quedan por confirmar.

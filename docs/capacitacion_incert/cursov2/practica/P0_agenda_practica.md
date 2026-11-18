@@ -1,10 +1,11 @@
 # P0 — Agenda de la práctica de laboratorio
 
-Contenido práctico complementario, **aparte de las 9 h del curso teórico** (M1–M8, ver `../README.md` y `../diseno_curso_v2.md`). Se programa como sesión independiente y ejecuta en instrumentos reales los protocolos que el curso teórico solo describe documentalmente. Referencias completas de cada experimento están en los archivos `E0x_*.md` de esta carpeta. **Duración real de P1: 7.5–9 h con dos subequipos en paralelo (O₃ y NOx); P2 añade 6.4–6.7 h adicionales.** Estos tiempos son propios de la práctica y no se cuentan dentro de las 9 h del curso teórico — ver el detalle de cómputo en las secciones P1 y P2 abajo (hallazgo A1 de la revisión de diseño).
+Contenido práctico complementario, **aparte de las 9 h del curso teórico** (M1–M8, ver `../README.md` y `../diseno_curso_v2.md`). Se programa como sesión independiente y ejecuta en instrumentos reales los protocolos que el curso teórico solo describe documentalmente. Referencias completas de cada experimento están en los archivos `E0x_*.md` de esta carpeta. **Duración real de P1: 7–8 h con dos subequipos en paralelo (O₃ y NOx); P2 añade 6.4–6.7 h adicionales.** Estos tiempos son propios de la práctica y no se cuentan dentro de las 9 h del curso teórico — ver el detalle de cómputo en las secciones P1 y P2 abajo (hallazgo A1 de la revisión de diseño).
 
-## Prerrequisito logístico crítico: E08 se inicia ≥7 días antes
+## Prerrequisitos y sustitutos documentales
 
-**E08 — Deriva de cero y span 24 h/7 d** es pasivo y de largo aliento: debe iniciarse **al menos 7 días antes** de la sesión práctica, con verificaciones en `t=0`, `24 h` y `7 d` (idealmente diarias). Si no se inicia con antelación, el equipo pierde la evidencia de deriva que alimenta E15 y debe sustituirla por el límite documental del fabricante, declarándolo como limitación.
+- **E08 — Deriva de cero y span 24 h/7 d (iniciar ≥7 días antes de P1):** es pasivo y de largo aliento; debe iniciarse **al menos 7 días antes** de P1, con verificaciones en `t=0`, `24 h` y `7 d` (idealmente diarias). Si no se inicia a tiempo, E15 usa como deriva el límite documental del fabricante (Thermo 49i: cero <1 nmol/mol/24 h y <2 nmol/mol/7 d), declarado como documental y como limitación.
+- **E06 — Transmisión de línea (P2):** antes de medir, acordar y registrar la meta operativa `T≥0.99` (ver E06). Si E06 no está disponible al cerrar E15 en P1, E15 usa un término de transmisión documental, identificado como tal (no como medición propia).
 
 Otras tareas de preparación, desde el día −7:
 
@@ -13,13 +14,13 @@ Otras tareas de preparación, desde el día −7:
 - Verificar disponibilidad de cilindro de NO certificado, sujeción física y regulador compatible.
 - Encender analizadores, calibrador y patrón la **noche anterior** a la sesión práctica (o mínimo 2 h antes si no es posible dejarlos encendidos), para no consumir tiempo de sesión en calentamiento.
 
-## P1 — Bloque mínimo viable de la práctica (7.5–9 h con dos subequipos en paralelo)
+## P1 — Bloque mínimo viable de la práctica (7–8 h con dos subequipos en paralelo)
 
-**Corrección de cómputo (hallazgo A1):** sumar secuencialmente todos los experimentos de P1 en una sola vía da 580–640 min (9.7–10.7 h), no las "6.5–8 h" de una versión anterior de esta agenda. La sesión de 6–8 h solo es alcanzable dividiendo el equipo en **dos subequipos que trabajan en paralelo** —uno en la vía O₃, otro en la vía NOx— que convergen al final para el entregable conjunto E15. Con ese esquema, el **tiempo de pared (wall-clock) real de P1 es 7.5–9 h**, determinado por la vía O₃ (la más larga); la vía NOx termina antes y su subequipo puede apoyar a la vía O₃ o adelantar experimentos de P2.
+**Corrección de cómputo (hallazgo A1):** sumar secuencialmente todos los experimentos de P1 en una sola vía da 550–585 min (9.2–9.8 h), no las "6.5–8 h" de una versión anterior de esta agenda. La sesión de 7–8 h solo es alcanzable dividiendo el equipo en **dos subequipos que trabajan en paralelo** —uno en la vía O₃, otro en la vía NOx— que convergen al final para el entregable conjunto E15. Con ese esquema, el **tiempo de pared (wall-clock) real de P1 es 7–8 h**, determinado por la vía O₃ (la más larga); la vía NOx termina antes y su subequipo puede apoyar a la vía O₃ o adelantar experimentos de P2.
 
 También se reordenan dos experimentos respecto de versiones anteriores de esta agenda:
 - **E11 (versión mínima, 30 min) sube a P1**, antes de E02, para fijar con evidencia propia la espera de estabilización usada en E02 (hallazgo A3), en vez de depender de la constante de tiempo del manual.
-- **E09 sube a P1**, como prerrequisito de E01, porque su residual de aire cero alimenta directamente el término `u₀` calculado en el ejemplo de E01 (hallazgo A4).
+- **E09 sube a P1**, como prerrequisito de E01, porque su residual de aire cero entra en el término `u₀` de E01 (hallazgo A4); E01 ya lo incorpora y E15 no debe sumarlo otra vez.
 - **E03 baja a P2**: al mover E09/E11 a P1, mantener E03 (130 min) también en P1 alargaba la vía NOx sin necesidad; en P2, el subequipo NOx puede ejecutarlo con más holgura.
 
 ### Vía O₃ (subequipo A)
@@ -27,13 +28,13 @@ También se reordenan dos experimentos respecto de versiones anteriores de esta 
 | Orden | Experimento | Módulo asociado | Duración activa | Nota |
 |---:|---|---|---|---|
 | 1 | **E14** — Recorrido documental de cadena metrológica | M1 | 30–45 min | No requiere gases; puede iniciarse durante el calentamiento pasivo |
-| 2 | **E09** — Calidad de aire cero (3 fuentes) | M4/M5 | 45 min | Prerrequisito de E01 (A4); alimenta `u₀` de E01 y E15 |
-| 3 | **E01** — Ruido y repetibilidad de cero | M3/M4 | 55–70 min | Aire cero, O₃ apagado |
-| 4 | **E11** — Tiempo de respuesta t10/t90 (versión mínima) | M5 | 30 min | Antes de E02 (A3); fija la espera de estabilización de E02 |
-| 5 | **E02** — Verificación multipunto O₃, 3 ciclos | M5 | 180–210 min | O₃ activo, el bloque más largo de la práctica |
+| 2 | **E09** — Calidad de aire cero (3 fuentes) | M4/M5 | 45 min | Prerrequisito de E01 (A4); su residual entra en `u₀` de E01 |
+| 3 | **E01** — Ruido y repetibilidad de cero | M3/M4 | 55–65 min | Una serie: purga 20 min + 30 medias de 1 min; O₃ apagado |
+| 4 | **E11** — Tiempo de respuesta t10/t90 (versión mínima) | M5 | 30 min | Antes de E02 (A3); fija `t_estab` de E02 (regla única, checklist §5) |
+| 5 | **E02** — Verificación multipunto O₃, ciclo 1 | M5 | 150–160 min | O₃ activo, bloque más largo; ciclos 2–3 en sesión posterior |
 | 6 | **E15** — Presupuesto híbrido del equipo propio | M7 | 90 min | Entregable evaluado de la práctica (independiente del de M7); se ejecuta en conjunto con el subequipo NOx al converger las vías |
 
-Subtotal vía O₃: 430–490 min (7.2–8.2 h). Con calentamiento compartido, checklist y cambios de configuración entre experimentos (~20–40 min de margen no desglosado arriba), el **tiempo de pared declarado para P1 es 7.5–9 h**.
+Subtotal vía O₃: 400–435 min (6.7–7.3 h). Con calentamiento compartido, checklist y cambios de configuración entre experimentos (~20–40 min de margen no desglosado arriba), el **tiempo de pared declarado para P1 es 7–8 h**.
 
 ### Vía NOx (subequipo B)
 
@@ -47,7 +48,7 @@ Subtotal vía NOx antes de converger: 150 min (2.5 h) — termina antes que la v
 
 **E04 requiere una segunda sesión en día distinto** (ver protocolo E04): la primera sesión se ejecuta dentro de P1; la segunda (orden descendente, ~100 min) se agenda como continuación, idealmente el día siguiente a la práctica, o se sustituye por una nota de limitación en E15 si no se dispone de esa segunda sesión.
 
-Si el grupo no puede dividirse en dos subequipos (por ejemplo, un solo equipo pequeño), P1 debe ejecutarse de forma secuencial y dura realmente **9.5–10.5 h** (una vía tras otra); en ese caso, planificar P1 como sesión completa, no como "6–8 h".
+Si el grupo no puede dividirse en dos subequipos (por ejemplo, un solo equipo pequeño), P1 debe ejecutarse de forma secuencial y dura realmente **9.2–9.8 h** (más márgenes) (una vía tras otra); en ese caso, planificar P1 como sesión completa, no como "7–8 h".
 
 ## P2 — Bloque adicional (opcional, según disponibilidad; no es "media sesión")
 
@@ -59,6 +60,8 @@ Si el grupo no puede dividirse en dos subequipos (por ejemplo, un solo equipo pe
 | **E06** — Transmisión de línea O₃ | M4 (plan de reemplazo) | 60–75 min | Requiere línea real + filtro de estación; mientras no se ejecute, E15 declara este término como documental (ver E15 y A4) |
 | **E07** — Formación de NO₂ en línea corta/larga/larga caliente | M6 | 155 min | Mide la cinética real; el dataset de línea NOx del curso teórico queda como ejercicio de decisión (D6) |
 | **E16** — MCM sobre modelo diferencial NO₂ con covarianza medida | M8 | 40 min | Usa resultados de E03 y E04; requiere computador con R |
+
+**Repetición de E02 (ciclos 2–3):** sesión posterior independiente, ≈265 min (ver E02); no se suma a P1 ni a P2. Si solo se ejecutó el ciclo 1, E15 declara como pendientes las métricas entre ciclos de E02 (s de pendientes e interceptos).
 
 Subtotal P2: 385–400 min (6.4–6.7 h). E10 (calibración de caudales del diluidor) y E12/E13 no cuentan con protocolo diseñado en los insumos de este curso y quedan fuera de P1/P2 hasta que se desarrollen.
 

@@ -783,56 +783,10 @@ Unidades: nmol/mol. Valores originales subestiman formación aproximadamente 73 
 
 ## B. Corrección D1: suma del presupuesto EN 14211
 
-Vector del script R:
+> F.4 publica \(\sum u_i^2=30.4\ (\mathrm{nmol/mol})^2\) y \(u_c=5.5\ \mathrm{nmol/mol}\); con \(k=2\), \(U=11.0\ \mathrm{nmol/mol}\) y \(W=10.6\%\). Las filas mostradas son las u de F.4 redondeadas; su suma no reproduce exactamente el total publicado, por lo que se adopta el valor de la norma (BS EN 14211:2012, F.4, p. física 90).
 
-\[
-(0,0,0.09,0.90,0.06,0.26,0.44,0.02,0.249,0.35,
-2.70,3.22,0.58,1.44,1.04,2.08,2.08,0.60).
-\]
 
-Suma directa de cuadrados:
-
-\[
-\sum u_i^2=31.430601\ (\mathrm{nmol/mol})^2,
-\]
-
-\[
-u_{c,reconstruido}=\sqrt{31.430601}=5.60630\ \mathrm{nmol/mol}.
-\]
-
-Redondeado a dos decimales: 5.61 nmol/mol. No coincide con suma publicada 30.4 ni con \(u_c=5.5\) nmol/mol:
-
-\[
-\sqrt{30.4}=5.51362\ \mathrm{nmol/mol}\approx5.5.
-\]
-
-Diferencia de varianza:
-
-\[
-31.430601-30.4=1.030601\ (\mathrm{nmol/mol})^2,
-\]
-
-Diferencia relativa de \(u_c\) respecto a 5.5:
-
-\[
-100(5.60630-5.5)/5.5=1.93\%.
-\]
-
-Diferencia relativa de varianza respecto a 30.4 es 3.39 %. Corrección documental correcta:
-
-1. reportar **5.606 nmol/mol** como reconstrucción obtenida al sumar valores estándar redondeados de 18 filas;
-2. reportar por separado **30.4 (nmol/mol)² y 5.5 nmol/mol** como valores publicados del ejemplo;
-3. explicar que cifras de componentes, al estar redondeadas y/o reconstruidas, no reproducen exactamente total publicado;
-4. no presentar 5.61 como reproducción exacta ni reemplazar silenciosamente total normativo;
-5. mantener \(W=100(2\times5.5)/104=10.5769\%\approx10.6\%\) cuando se cita resultado publicado.
-
-Comentario recomendado para script:
-
-```r
-# La suma de componentes redondeados/reconstruidos es 31.430601 y uc=5.6063.
-# EN 14211 publica por separado suma=30.4 y uc=5.5; diferencia procede de
-# reconstrucción y redondeo, por lo que ambos resultados se etiquetan sin mezclarlos.
-```
+F.4 publica \(\sum u_i^2=30.4\ (\mathrm{nmol/mol})^2\), \(u_c=5.5\ \mathrm{nmol/mol}\), y 10.6 % de incertidumbre expandida relativa. Con \(k=2\), \(U=11.0\ \mathrm{nmol/mol}\) y \(W\approx10.6\%\). Las filas mostradas son las u de F.4 redondeadas; su suma no reproduce exactamente el total publicado, por lo que se adopta el valor de la norma (BS EN 14211:2012, F.4, p. física 90).
 
 ## C. Corrección D3: sensibilidades y covarianza del CSV
 

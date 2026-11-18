@@ -62,8 +62,9 @@ PAGES = [
     ("m5", "m5-p05", BASE_DIR / "paginas/M5_05_bloque_6068_min_puesta_en_comun_y_sintesis_posterior_al_ejercicio.md"),
     ("m6", "m6-p01", BASE_DIR / "paginas/M6_01_3_1_que_mide_analizador_nox_0_00_a_0_12_acumulado_0_12_12_min.md"),
     ("m6", "m6-p02", BASE_DIR / "paginas/M6_02_3_2_modelo_convertidor_y_covarianza_0_12_a_0_27_acumulado_0_27_15_min.md"),
-    ("m6", "m6-p03", BASE_DIR / "paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_47_acumulado_0_47_20_min.md"),
-    ("m6", "m6-p04", BASE_DIR / "paginas/M6_04_3_4_presupuesto_informativo_en_14211_0_47_a_1_02_acumulado_1_02_15_min.md"),
+    ("m6", "m6-p03", BASE_DIR / "paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_45_acumulado_0_45_18_min.md"),
+    ("m6", "m6-p04", BASE_DIR / "paginas/M6_04_3_4_lectura_critica_fichas_nox_0_45_a_0_55_acumulado_0_55_10_min.md"),
+    ("m6", "m6-p05", BASE_DIR / "paginas/M6_05_3_5_presupuesto_informativo_en_14211_0_55_a_1_07_acumulado_1_07_12_min.md"),
     ("m7", "m7-p01", BASE_DIR / "paginas/M7_01_bloque_1_encuadre_del_caso_y_flujo_maestro_010_min_acumulado_10_min.md"),
     ("m7", "m7-p02", BASE_DIR / "paginas/M7_02_bloque_2_mensurando_y_modelo_1020_min_acumulado_20_min.md"),
     ("m7", "m7-p03", BASE_DIR / "paginas/M7_03_bloque_3_presupuesto_fotometrico_de_bipm_srp27_2034_min_acumulado_34_min.md"),
@@ -97,13 +98,28 @@ PRACTICE = [
     ("checklist-seguridad", "Checklist de montaje y seguridad", BASE_DIR / "practica/checklist_montaje_seguridad.md"),
 ]
 SOLUTIONS = [
-    ("m1", BASE_DIR / "modulos/soluciones/SOL_M1.md"),
-    ("m2", BASE_DIR / "modulos/soluciones/SOL_M2.md"),
-    ("m3", BASE_DIR / "modulos/soluciones/SOL_M3.md"),
-    ("m4", BASE_DIR / "modulos/soluciones/SOL_M4.md"),
-    ("m5", BASE_DIR / "modulos/soluciones/SOL_M5.md"),
-    ("m6", BASE_DIR / "modulos/soluciones/SOL_M6.md"),
-    ("m7", BASE_DIR / "modulos/soluciones/SOL_M7.md"),
+    ("m1", "Solucionario M1", BASE_DIR / "modulos/soluciones/SOL_M1.md"),
+    ("m2", "Solucionario M2", BASE_DIR / "modulos/soluciones/SOL_M2.md"),
+    ("m3", "Solucionario M3", BASE_DIR / "modulos/soluciones/SOL_M3.md"),
+    ("m3-plus", "Solucionario complementario M3", BASE_DIR / "modulos/soluciones/SOL_M3_plus.md"),
+    ("m4", "Solucionario M4", BASE_DIR / "modulos/soluciones/SOL_M4.md"),
+    ("m5", "Solucionario M5", BASE_DIR / "modulos/soluciones/SOL_M5.md"),
+    ("m6", "Solucionario M6", BASE_DIR / "modulos/soluciones/SOL_M6.md"),
+    ("m6-tipo-b-nox", "Solucionario M6 Tipo B NOx", BASE_DIR / "modulos/soluciones/SOL_M6_TipoB_NOx.md"),
+    ("m7", "Solucionario M7", BASE_DIR / "modulos/soluciones/SOL_M7.md"),
+]
+SLIDE_SOURCES = [
+    ("Diapositivas M1 — Trazabilidad", BASE_DIR / "slides/entrega_revisada/M1_trazabilidad_slides.md"),
+    ("Diapositivas M2 — Modelo de medición", BASE_DIR / "slides/entrega_revisada/M2_modelo_medicion_slides.md"),
+    ("Diapositivas M3 — Conceptos GUM", BASE_DIR / "slides/entrega_revisada/M3_conceptos_gum_slides.md"),
+    ("Diapositivas M4 — Presupuesto del analizador", BASE_DIR / "slides/entrega_revisada/M4_presupuesto_analizador_slides.md"),
+    ("Diapositivas M5 — Patrones de transferencia", BASE_DIR / "slides/entrega_revisada/M5_patrones_transferencia_slides.md"),
+    ("Diapositivas M6 — NO/NO₂/NOx", BASE_DIR / "slides/entrega_revisada/M6_no_nox_quimioluminiscencia_slides.md"),
+    ("Diapositivas M7 — Taller", BASE_DIR / "slides/entrega_revisada/M7_taller_slides.md"),
+    ("Presentación complementaria — Comparación directa de analizadores M4", BASE_DIR / "slides/entrega_revisada/comparacion_directa_analizadores_M4.md"),
+    ("Presentación complementaria — Solucionario M3", BASE_DIR / "presentacion_SOL_M3.md"),
+    ("Presentación complementaria — Solucionario M3 plus", BASE_DIR / "presentacion_SOL_M3_plus.md"),
+    ("Presentación complementaria — Solucionario M4", BASE_DIR / "presentacion_SOL_M4.md"),
 ]
 DATASET_METADATA = BASE_DIR / "datasets/dataset_metadata.md"
 DATASET_CSV = BASE_DIR / "datasets/dataset_verificacion_multipunto.csv"
@@ -130,6 +146,7 @@ SECTIONS = [
     ("practica", "Práctica de laboratorio (contenido aparte del curso)"),
     ("materiales", "Materiales"),
     ("solucionarios", "Solucionarios — solo instructor"),
+    ("fuentes-diapos", "Fuentes Markdown de diapositivas"),
     ("reproducibilidad", "Apéndice de reproducibilidad"),
 ]
 
@@ -250,6 +267,15 @@ def strip_tags(fragment: str) -> str:
     return re.sub(r"<[^>]+>", "", fragment).strip()
 
 
+def remove_external_links(fragment: str) -> str:
+    return re.sub(
+        r'<a\b[^>]*\bhref="(?:https?:)?//[^" ]+"[^>]*>(.*?)</a>',
+        r"\\1",
+        fragment,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+
+
 def extract_h2_headings(fragment: str) -> list[tuple[str, str]]:
     matches = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', fragment, flags=re.DOTALL)
     return [(hid, strip_tags(label)) for hid, label in matches]
@@ -315,6 +341,11 @@ def rewrite_page_links(fragment: str) -> str:
 def validate_pages() -> None:
     page_ids = [page_id for _, page_id, _ in PAGES]
     page_paths = [path for _, _, path in PAGES]
+    if len(PAGES) != 40:
+        raise ValueError(f"Se esperaban 40 páginas Markdown; hay {len(PAGES)}")
+    m6_pages = [page_id for module_id, page_id, _ in PAGES if module_id == "m6"]
+    if len(m6_pages) != 5:
+        raise ValueError(f"M6 debe tener 5 páginas; tiene {len(m6_pages)}")
     if len(page_ids) != len(set(page_ids)):
         raise ValueError("Hay identificadores de páginas duplicados")
     if len(page_paths) != len(set(page_paths)):
@@ -340,7 +371,8 @@ def build() -> tuple[str, int, int, int, int]:
         *(path for _, _, path in MODULES),
         *(path for _, _, path in PAGES),
         *(path for _, _, path in PRACTICE),
-        *(path for _, path in SOLUTIONS),
+        *(path for _, _, path in SOLUTIONS),
+        *(path for _, path in SLIDE_SOURCES),
         DATASET_METADATA,
         DATASET_CSV,
         DATASET_R,
@@ -376,7 +408,7 @@ def build() -> tuple[str, int, int, int, int]:
         f'<h3>Índice general</h3>{index}',
     )
 
-    design_fragment = pandoc_fragment(DESIGN)
+    design_fragment = pandoc_fragment(DESIGN, "diseno-")
     design = section("diseno-curso", "Diseño del curso", design_fragment)
     design_headings = extract_h2_headings(design_fragment)
 
@@ -490,18 +522,36 @@ def build() -> tuple[str, int, int, int, int]:
         'Bloques colapsados para evitar exposición accidental durante ejercicios. En impresión se muestran abiertos.</div>'
     ]
     solutions_nav: list[tuple[str, str]] = []
-    for module_id, path in SOLUTIONS:
-        module_name = module_id.upper()
-        sol_id = f"sol-{module_id}"
-        solutions_nav.append((sol_id, f"Solucionario {module_name}"))
+    for solution_id, title, path in SOLUTIONS:
+        sol_id = f"sol-{solution_id}"
+        solutions_nav.append((sol_id, title))
         solution_details.append(
-            f'<details id="{sol_id}"><summary>Solucionario {html.escape(module_name)} — solo instructor</summary>'
-            f'{pandoc_fragment(path, f"sol-{module_id}-")}</details>'
+            f'<details id="{sol_id}"><summary>{html.escape(title)} — solo instructor</summary>'
+            f'{remove_external_links(pandoc_fragment(path, f"{sol_id}-"))}</details>'
         )
     solution_details.append(
         '<p class="meta">M8 es material avanzado opcional y corresponde a demostración del facilitador; no requiere solucionario separado.</p>'
     )
     solutions = section("solucionarios", "Solucionarios — solo instructor", "".join(solution_details))
+
+    slide_blocks = [
+        '<p>Fuentes Markdown de las presentaciones, incluidas por separado de sus archivos derivados PPTX/PDF. '
+        'No se incluye aquí documentación interna del proceso de elaboración.</p>'
+    ]
+    slides_nav: list[tuple[str, str]] = []
+    for index, (title, path) in enumerate(SLIDE_SOURCES, start=1):
+        block_id = f"fuente-slide-{index:02d}"
+        slides_nav.append((block_id, title))
+        slide_blocks.append(
+            source_block(
+                title,
+                remove_external_links(pandoc_fragment(path, f"{block_id}-")),
+                block_id,
+            )
+        )
+    slide_sources = section(
+        "fuentes-diapos", "Fuentes Markdown de diapositivas", "".join(slide_blocks)
+    )
 
     paths = [path.relative_to(COURSE_DIR).as_posix() for path in required]
     path_items = "".join(f"<li><code>{html.escape(path)}</code></li>" for path in paths)
@@ -538,6 +588,7 @@ def build() -> tuple[str, int, int, int, int]:
         "practica": practica_nav,
         "materiales": MATERIALS,
         "solucionarios": solutions_nav,
+        "fuentes-diapos": slides_nav,
     }
     nav_li_parts = []
     for sid, label in SECTIONS:
@@ -555,7 +606,7 @@ def build() -> tuple[str, int, int, int, int]:
     sidebar_nav_items = "".join(nav_li_parts)
     nav = f'<nav class="sidebar" aria-label="Navegación principal"><strong>Paquete completo</strong><ul>{sidebar_nav_items}</ul></nav>'
 
-    body = portada + design + handout + modules + practice + materials + solutions + reproducibility
+    body = portada + design + handout + modules + practice + materials + solutions + slide_sources + reproducibility
     document = (
         '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -603,7 +654,11 @@ def validate(document: str, dataset_rows: int, nox_gpt_rows: int, nox_line_rows:
         raise ValueError("No se encontró MathML; revise formato pandoc y delimitadores matemáticos")
     if not re.search(r'<math[^>]*>.*?<mi[^>]*>x</mi>', document, flags=re.DOTALL):
         raise ValueError("Prueba MathML falló: fórmula real con x no fue convertida")
-    ids = set(re.findall(r'\bid="([^"]+)"', document))
+    all_ids = re.findall(r'\bid="([^"]+)"', document)
+    duplicate_ids = sorted({item for item in all_ids if all_ids.count(item) > 1})
+    if duplicate_ids:
+        raise ValueError("Identificadores HTML duplicados: " + ", ".join(duplicate_ids[:10]))
+    ids = set(all_ids)
     hrefs = re.findall(r'\bhref="([^"]+)"', document)
     missing = sorted({href[1:] for href in hrefs if href.startswith("#") and href[1:] not in ids})
     if missing:
@@ -627,6 +682,9 @@ def validate(document: str, dataset_rows: int, nox_gpt_rows: int, nox_line_rows:
     for practice_id, title, _ in PRACTICE:
         if f'id="practica-{practice_id}"' not in document:
             raise ValueError(f"Falta práctica {title}")
+    for index, (title, _) in enumerate(SLIDE_SOURCES, start=1):
+        if f'id="fuente-slide-{index:02d}"' not in document:
+            raise ValueError(f"Falta fuente de diapositivas {title}")
     if 'id="guion-m8"' not in document:
         raise ValueError("Falta ancla guion-m8")
     apoa_context = re.search(r"APOA-370.{0,300}(?:O₃|ozono|descartad)", strip_tags(document), flags=re.IGNORECASE | re.DOTALL)

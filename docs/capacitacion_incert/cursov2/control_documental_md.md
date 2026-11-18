@@ -1,13 +1,13 @@
 # Control documental Markdown — curso v2
 
-Este inventario verifica la correspondencia entre sesiones, páginas/diapositivas, libretos y prácticas de `cursov2`. La fuente editable y trazable es Markdown; `curso_paquete_completo.html` es un artefacto derivado generado por `build_paquete_html.py`.
+Este inventario verifica la correspondencia entre sesiones, páginas/diapositivas, libretos y prácticas de `cursov2`. La fuente editable y trazable es Markdown; `curso_paquete_completo.html` es un artefacto derivado generado por `build_paquete_html.py`. Flujo documental: `paginas/` (fuente canónica del texto dictable) → `slides/entrega_revisada/` (fuentes Markdown de presentaciones y PPTX derivados) → `global/` (copia aplanada de `paginas/`) → HTML (derivado). La documentación interna del proceso de elaboración no forma parte de las fuentes de presentación que se integran en el paquete HTML.
 
 ## Regla de correspondencia
 
 - Cada sesión M1–M8 tiene un libreto principal en `modulos/`.
 - Cada unidad temporal de exposición tiene exactamente un archivo individual en `paginas/`.
 - Los módulos conservan el contexto, objetivos, actividades, errores frecuentes y cierre; su sección de guion funciona como índice de las páginas individuales.
-- No existen archivos independientes PPT, PPTX u ODP en esta versión. Las páginas/diapositivas se representan por `paginas/*.md` y se ensamblan en HTML para consulta e impresión.
+- Las páginas de `paginas/` son el texto dictable canónico; `slides/entrega_revisada/` contiene fuentes Markdown y presentaciones PPTX derivadas. `global/` aplana las páginas canónicas y el HTML completo se genera como artefacto de consulta e impresión.
 
 ## Sesiones, libretos y páginas
 
@@ -18,10 +18,10 @@ Este inventario verifica la correspondencia entre sesiones, páginas/diapositiva
 | M3 | [`modulos/M3_conceptos_gum.md`](modulos/M3_conceptos_gum.md) | 4 | Completo |
 | M4 | [`modulos/M4_presupuesto_analizador.md`](modulos/M4_presupuesto_analizador.md) | 5 | Completo |
 | M5 | [`modulos/M5_patrones_transferencia.md`](modulos/M5_patrones_transferencia.md) | 5 | Completo |
-| M6 | [`modulos/M6_no_nox_quimioluminiscencia.md`](modulos/M6_no_nox_quimioluminiscencia.md) | 4 | Completo |
+| M6 | [`modulos/M6_no_nox_quimioluminiscencia.md`](modulos/M6_no_nox_quimioluminiscencia.md) | 5 | Completo |
 | M7 | [`modulos/M7_taller.md`](modulos/M7_taller.md) | 6 | Completo |
 | M8 | [`modulos/M8_opcional_monte_carlo.md`](modulos/M8_opcional_monte_carlo.md) | 6 | Completo; opcional |
-| **Total** | **8 libretos** | **39 páginas** | **Completo** |
+| **Total** | **8 libretos** | **40 páginas** | **Completo** |
 
 ### Inventario por sesión
 
@@ -36,7 +36,7 @@ Este inventario verifica la correspondencia entre sesiones, páginas/diapositiva
 #### M2 — Modelo de medición: fotometría UV y Beer–Lambert
 
 1. [`paginas/M2_01_3_1_subbloque_1_de_la_absorcion_uv_al_mensurando_010_min_acumulado_10_min.md`](paginas/M2_01_3_1_subbloque_1_de_la_absorcion_uv_al_mensurando_010_min_acumulado_10_min.md)
-2. [`paginas/M2_02_3_2_subbloque_2_modelo_de_fraccion_molar_y_condiciones_fisicas_1021_min_acumulado_21_min.md`](paginas/M2_02_3_2_modelo_de_fraccion_molar_y_condiciones_fisicas_1021_min_acumulado_21_min.md)
+2. [`paginas/M2_02_3_2_subbloque_2_modelo_de_fraccion_molar_y_condiciones_fisicas_1021_min_acumulado_21_min.md`](paginas/M2_02_3_2_subbloque_2_modelo_de_fraccion_molar_y_condiciones_fisicas_1021_min_acumulado_21_min.md)
 3. [`paginas/M2_03_3_3_subbloque_3_coeficientes_de_sensibilidad_2129_min_acumulado_29_min.md`](paginas/M2_03_3_3_subbloque_3_coeficientes_de_sensibilidad_2129_min_acumulado_29_min.md)
 4. [`paginas/M2_04_3_4_subbloque_4_fuentes_fisicas_y_componentes_constantes_o_proporcionales_2936_min_acumulado_36_min.md`](paginas/M2_04_3_4_subbloque_4_fuentes_fisicas_y_componentes_constantes_o_proporcionales_2936_min_acumulado_36_min.md)
 
@@ -67,8 +67,9 @@ Este inventario verifica la correspondencia entre sesiones, páginas/diapositiva
 
 1. [`paginas/M6_01_3_1_que_mide_analizador_nox_0_00_a_0_12_acumulado_0_12_12_min.md`](paginas/M6_01_3_1_que_mide_analizador_nox_0_00_a_0_12_acumulado_0_12_12_min.md)
 2. [`paginas/M6_02_3_2_modelo_convertidor_y_covarianza_0_12_a_0_27_acumulado_0_27_15_min.md`](paginas/M6_02_3_2_modelo_convertidor_y_covarianza_0_12_a_0_27_acumulado_0_27_15_min.md)
-3. [`paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_47_acumulado_0_47_20_min.md`](paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_47_acumulado_0_47_20_min.md)
-4. [`paginas/M6_04_3_4_presupuesto_informativo_en_14211_0_47_a_1_02_acumulado_1_02_15_min.md`](paginas/M6_04_3_4_presupuesto_informativo_en_14211_0_47_a_1_02_acumulado_1_02_15_min.md)
+3. [`paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_45_acumulado_0_45_18_min.md`](paginas/M6_03_3_3_fuentes_especificas_0_27_a_0_45_acumulado_0_45_18_min.md)
+4. [`paginas/M6_04_3_4_lectura_critica_fichas_nox_0_45_a_0_55_acumulado_0_55_10_min.md`](paginas/M6_04_3_4_lectura_critica_fichas_nox_0_45_a_0_55_acumulado_0_55_10_min.md)
+5. [`paginas/M6_05_3_5_presupuesto_informativo_en_14211_0_55_a_1_07_acumulado_1_07_12_min.md`](paginas/M6_05_3_5_presupuesto_informativo_en_14211_0_55_a_1_07_acumulado_1_07_12_min.md)
 
 #### M7 — Taller integrador
 
@@ -113,7 +114,10 @@ Este inventario verifica la correspondencia entre sesiones, páginas/diapositiva
 
 - **E10, E12 y E13:** aparecen en el diagnóstico de la práctica, pero no tienen protocolo diseñado en esta versión; quedan fuera de P1/P2. No se crean archivos ficticios para aparentar cobertura.
 - **M8:** tiene libreto y seis páginas Markdown, pero no `SOL_M8.md` porque es una demostración opcional conducida por el facilitador y no una actividad con solucionario separado.
-- **PPT/PPTX/ODP:** no hay fuentes independientes. La representación documental equivalente es `paginas/*.md`; el HTML completo es generado, no fuente editable.
+- **Presentaciones:** `slides/entrega_revisada/` conserva fuentes Markdown M1–M7 y `comparacion_directa_analizadores_M4.md`, junto con PPTX derivados. Presentaciones complementarias adicionales: `presentacion_SOL_M3.md`, `presentacion_SOL_M3_plus.md` y `presentacion_SOL_M4.md`.
+- **Solucionarios complementarios:** `modulos/soluciones/SOL_M3_plus.md` y `modulos/soluciones/SOL_M6_TipoB_NOx.md` se incorporan como material de instructor.
+- **Material adicional relacionado:** `memoria_calculo_M2.md`, `memoria_calculo_M3.xlsx`, `memoria_calculo_M4.xlsx`, `comparacion_49iPS_Sabio2030.md` (y su PPTX) y `curso_remoto_sesion1.html`.
+- **Documentación del proceso:** planes, validaciones y registros internos de `slides/entrega_revisada/` no son fuentes de presentación y no se integran como tales en el HTML.
 
 ## Validación reproducible
 
@@ -124,4 +128,4 @@ python3 paginas/generar_paginas.py
 python3 build_paquete_html.py
 ```
 
-El constructor valida que las 39 páginas declaradas existan, tengan extensión `.md`, sean únicas y contengan la sección `## Libreto`; además valida datasets, MathML, anclas, recursos embebidos y referencias externas.
+El constructor valida que las 40 páginas declaradas (5 en M6) existan, tengan extensión `.md`, sean únicas y contengan la sección `## Libreto`; además valida solucionarios, fuentes Markdown de diapositivas, datasets, MathML, anclas únicas y resueltas, recursos embebidos y referencias externas.

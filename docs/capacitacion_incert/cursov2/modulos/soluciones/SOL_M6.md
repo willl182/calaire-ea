@@ -51,7 +51,7 @@ Criterio 2 % pertenece al ejercicio, no a EN 14211 ni a regla universal. Control
 
 ## 4 Caso diferencial con covarianza
 
-Datos: NOₓ=205, NO=200, η=0.97, u(NOₓ)=1.2, u(NO)=1.0, u(η)=0.01 nmol/mol/fracción.
+Datos: NOₓ=205 nmol/mol, NO=200 nmol/mol, η=0.97, u(NOₓ)=1.2 nmol/mol, u(NO)=1.0 nmol/mol y u(η)=0.01 (fracción adimensional, independiente de los canales en este caso).
 
 Resultado:
 
@@ -93,43 +93,17 @@ u^2_{canales}=\frac{1.2^2+1.0^2-2(0.84)}{0.97^2}=0.8077,
 u_c=0.900\ \mathrm{nmol/mol},\qquad U(k=2)=1.800\ \mathrm{nmol/mol}.
 \]
 
-Correlación positiva reduce incertidumbre de diferencia por signos opuestos de coeficientes. No seleccionar ρ para obtener resultado favorable; estimarlo con datos o justificarlo desde fuentes compartidas.
+Correlación positiva reduce incertidumbre de diferencia por signos opuestos de coeficientes. No seleccionar ρ para obtener resultado favorable; estimarlo con datos o justificarlo desde fuentes compartidas. Este caso y el presupuesto EN siguiente son formulaciones distintas: no sumar otra vez precisiones de canal ni convertidor si esos efectos ya se propagaron aquí.
 
-## 5 Reconstrucción del Anexo F
+## 5 Anexo F: valor publicado
 
-Valores verificados contra BS EN 14211:2012, Anexo F, ejemplo F.4, p. impresa 88. Anexo es informativo; tabla siguiente parafrasea datos, no reproduce texto normativo.
+Cifras cotejadas con `BS EN 14211_2012.pdf`, F.4, p. física 90 (impresa 88). Anexo informativo; presupuesto del **analizador**: el gas/patrón de calibración es una entrada, no un presupuesto propio del patrón.
 
-| Componente | u (nmol/mol) | Varianza aproximada |
-|---|---:|---:|
-| Repetibilidad a cero | 0.09 | 0.00 (sumada) |
-| Repetibilidad a Ct | — | No entra en la suma |
-| Falta de ajuste | 0.90 | 0.81 |
-| Presión muestra | 0.06 | ~0.00 |
-| Temperatura muestra | 0.26 | 0.07 |
-| Temperatura entorno | 0.44 | 0.19 |
-| Tensión | 0.02 | ~0.00 |
-| H₂O | 0.249 | 0.06 |
-| Otros interferentes | 0.35 | 0.12 |
-| Promediación | 2.70 | 7.30 |
-| Reproducibilidad de campo | 3.22 | 10.4 |
-| Deriva cero | 0.58 | 0.33 |
-| Deriva span | 1.44 | 2.08 |
-| Diferencia muestra/calibración | 1.04 | 1.08 |
-| Convertidor | 2.08 | 4.33 |
-| Gas de calibración | 2.08 | 4.33 |
-| Gas cero | 0.60 | 0.36 |
+F.4 publica \(\sum u_i^2=30.4\ (\mathrm{nmol/mol})^2\), \(u_c=5.5\ \mathrm{nmol/mol}\) y \(W=10.6\%\). Para \(k=2\), \(U=2u_c=11.0\ \mathrm{nmol/mol}\). Las filas mostradas son las u de F.4 redondeadas; su suma no reproduce exactamente el total publicado, por lo que se adopta el valor de la norma.
 
-Publicación conserva redondeos:
+**Laboratorio frente a campo:** E.3 incluye \(2u_{r,z}^2+2u_{r,lh}^2\), los efectos sistemáticos una vez y \(u_{EC}^2\). E.5/E.29 reemplaza la precisión al nivel por \(u_{r,C}^2\), donde \(u_{r,C}=\max(\sqrt2u_{r,lh},u_{r,f})\), y añade derivas; F.1 utiliza influencias reales y añade \(u_{zg}^2\). El gas de calibración es \(u_{cg}\), no \(u_{gp}\) (presión). Para convertidor, E.28 usa \((1-E_c/100)l_h\); F.15 adopta por defecto \(u_{EC}=0.02l_h=2.08\) nmol/mol. Es una contribución al resultado, no la incertidumbre adimensional \(u(\eta_c)\). Fuentes: E.3, pp. físicas 66–68; E.28, p. 75; E.5/E.29, pp. 77–79; F.1, p. 83; F.15, p. 90.
 
-\[
-\sum u_i^2=30.4,\quad u_c=5.5\ \mathrm{nmol/mol},
-\]
-
-\[
-U=2u_c=11.0\ \mathrm{nmol/mol},\quad W=100(11/104)=10.6\%.
-\]
-
-Contribuciones dominantes aproximadas: reproducibilidad de campo 34 %, promediación 24 %, convertidor 14 %, gas de calibración 14 % y deriva span 7 %. La suma directa de las varianzas listadas da aproximadamente 31.5 (nmol/mol)², no 30.4. La norma publica 30.4 sin explicar esta diferencia de aproximadamente 1.0 (nmol/mol)², del orden de la fila diferencia muestra/calibración. Se conserva el valor publicado y se declara explícitamente la discrepancia; no se atribuye a simples redondeos.
+**Lectura horario/anual (M6-05, «3.5 Presupuesto informativo EN 14211»):** F.2 usa condiciones reales del sitio frente a las condiciones de ensayo de aprobación y selecciona la mayor entre repetibilidad NO de laboratorio multiplicada por √2 y reproducibilidad NO₂ de campo. G.4 cambia de 104 a 21 nmol/mol, usa 7884 horas válidas y cuatro calibraciones: solo reduce componentes aleatorios conforme a G.3. Promediación instrumental, patrón y convertidor se recalculan al nivel anual; gas cero no disminuye por promediar, H₂O incluso aumenta en las tablas, y las derivas requieren registros entre calibraciones. No se divide todo el presupuesto por √7884. G.1 distingue demostrar el objetivo de desempeño de evaluar un promedio anual real; ninguno de estos ejemplos asigna incertidumbre al equipo propio. Fuentes: `BS EN 14211_2012.pdf`, F.1–F.2, p. física 83; F.4, p. física 90; G.1–G.3, pp. 91–93 y 98–100; G.4, p. 100.
 
 Comparación con 15 % solo válida en contexto europeo de medición fija indicado por estándar. No usar como requisito colombiano sin fuente vigente.
 

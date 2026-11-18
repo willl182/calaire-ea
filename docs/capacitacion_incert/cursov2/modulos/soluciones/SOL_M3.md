@@ -24,6 +24,11 @@ u_{\mathrm{ruido}}=0.6\ \text{ppb}.
 
 No se divide por \(\sqrt{3}\), porque no se proporcionó un intervalo de límites equiprobables. Tampoco se divide por \(\sqrt{n}\), porque el ejercicio caracteriza una indicación individual y no la media de \(n\) observaciones independientes.
 
+**Contraste con M3-02, ejemplo sintético de pocas repeticiones:** cinco verificaciones independientes de cero con \(s=0.40\) nmol/mol dan \(u(\bar{x})=s/\sqrt5=0.1789\approx0.18\) nmol/mol.
+Con \(\nu=n-1=4\), para observaciones normales independientes, \(t_{0.975,4}\approx2.776\) define el intervalo bilateral de 95 % para la media.
+Sin redondear antes de expandir: \(U=t_{0.975,4}u(\bar{x})\approx0.50\) nmol/mol, frente a \(U=2u(\bar{x})\approx0.36\) nmol/mol; \(k=2\) no garantiza 95 % con esos pocos grados de libertad.
+No trasladar ese factor \(t\) a un presupuesto mixto: revisar contribuciones y grados efectivos. Respaldo: JCGM 100:2008 / ISO/IEC Guide 98-3:2008, §§G.3.2–G.4.1, pp. físicas 80–81 del PDF local; tabla G.2, p. física 86 (2.78 redondeado).
+
 ### 2. Deriva de cero
 
 **Información original:**

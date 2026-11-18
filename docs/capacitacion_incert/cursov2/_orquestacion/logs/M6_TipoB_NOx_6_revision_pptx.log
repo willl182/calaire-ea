@@ -1,0 +1,12 @@
+Revisé `presentacion_SOL_M6_TipoB_NOx.md`, lo corregí y regeneré el PPTX (49 diapositivas, sin avisos de pandoc). El informe de cambios está en `_orquestacion/revision_redaccion_M6_TipoB_NOx.md`. No hice commits ni toqué otros archivos.
+
+**Números:** todos coinciden con `SOL_M6_TipoB_NOx.md`: u_i, Σu² = 3.9167, p_i, u_c ≈ 1.98, U ≈ 4.0, W ≈ 4.0 % y la comparativa APNA/42i/T200.
+
+**Cambios:**
+- **Conteo de filas (contenido):** la diapositiva de totales decía "cinco filas de analizador más el certificado". Son cuatro filas de analizador más el certificado, es decir, cinco en total.
+- **Densidad:** la tabla "contribuciones instrumentales" tenía 54 palabras. La dividí en "Comparativa: ruido y cero" y "Comparativa: span y linealidad".
+- **Redacción:** ajusté tres frases ("Criterio parcial", "Auditoría: certificado" y una nota de "Nivel bajo").
+
+**Formato:** 48 diapositivas de contenido, cada una con su `::: notes` y `Fuente:`, sin separadores `---` fuera del YAML, tablas de ≤4 filas, y el PPTX es un ZIP válido. El conteo de 49 incluye la diapositiva de título que genera el YAML.
+
+**Sin verificar:** no revisé el PPTX visualmente (ecuaciones OMML ni solapamientos); solo validé la estructura y el conteo.

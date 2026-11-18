@@ -22,7 +22,7 @@
 2. Thermo Fisher Scientific, *Model 49i Instruction Manual*, Table 1-1 y cap. 4;
 3. HORIBA, *APOA-370 Operation Manual*, §10.2;
 4. `cursov2/handout/handout_teorico_gum_o3.md`, §§3.1–3.3 y 4.2–4.4;
-5. `evaluation and uncertainty budget of ozone.md`, utilizada únicamente como **fuente secundaria** para la estructura de presupuestos tipo EN 14625;
+5. `docs_add/BS EN 14625_2012.pdf`, anexos informativos F/G: F.1–F.2, p. física 77; F.4, p. 84; G.1–G.3, pp. 85–87 y 92–93; G.4, p. 94 (comparación laboratorio/campo y horaria/8 h en M4-05);
 6. calculadora o entorno R y una hoja para registrar fuente, interpretación, PDF, divisor, alcance de evidencia y contribución;
 7. Eurachem/CITAC QUAM 2012, cap. 6, pp. editoriales 14–15; App. C, p. editorial 101; App. D, pp. editoriales 102–103; App. E.5, pp. editoriales 117–120; App. F, pp. editoriales 121–125; App. G, pp. editoriales 126–131.
 

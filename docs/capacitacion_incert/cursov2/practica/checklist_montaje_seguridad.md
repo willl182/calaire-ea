@@ -9,7 +9,7 @@ Aplica a todos los experimentos E01–E16. Cada equipo lo completa antes de gene
 - [ ] Líneas PFA/PTFE o vidrio limpio, uniones y volumen muerto minimizados; sin PVC ni elastómeros incompatibles con O₃/NOx.
 - [ ] Purga de líneas nuevas con aire cero ≥10 min.
 - [ ] Acondicionamiento con gas de ensayo (O₃ 150–180 nmol/mol u otro definido por el experimento) ≥20 min antes de E02, E06, E07 o E11.
-- [ ] Criterio de estabilización verificado y compartido por el equipo: cambio absoluto de media móvil de 1 min <1.0 nmol/mol durante 5 min, sin tendencia monotónica, y `s` de las últimas cinco medias de 1 min ≤0.5 nmol/mol.
+- [ ] Criterio de estabilización: aplicar la regla única de §5 (es la misma en E01, E02 y E11).
 - [ ] Verificación de aire cero: NO, NOx, O₃ <1 nmol/mol y deriva <1 nmol/mol en 5 min.
 
 ## 2. Venteo y destrucción de O₃ (obligatorio en E01, E02, E06, E07, E09, E11)
@@ -39,7 +39,11 @@ Aplica a todos los experimentos E01–E16. Cada equipo lo completa antes de gene
 
 ## 5. Acondicionamiento y estabilización
 
-- [ ] Tres constantes de tiempo del sistema o mínimo 3 min de purga tras cada cambio de nivel.
+- [ ] **Regla de estabilización única** (referida desde E01, E02 y E11 con esta misma redacción):
+  1. Tras cada cambio de nivel o de cero, purgar ≥3 min y ≥3 constantes de tiempo; esta purga queda dentro de la espera del paso 2.
+  2. Esperar `t_estab` = 8 min desde el cambio (valor por defecto; se sustituye por el máximo observado en E11 si es mayor).
+  3. Registrar medias de 1 min. La estabilidad se acepta cuando las últimas cinco medias consecutivas cumplen: cambio absoluto <1.0 nmol/mol, sin tendencia monotónica, y `s` ≤0.5 nmol/mol.
+  4. Si no se cumple tras 15 min desde el cambio, registrar el punto como no estable e investigar el montaje antes de repetir. No eliminar el dato.
 - [ ] Criterio de estabilidad aplicado antes de registrar (no solo cronómetro fijo).
 - [ ] Datos crudos conservados; correcciones por certificado en columnas nuevas, nunca sobrescriben la indicación original.
 

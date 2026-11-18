@@ -34,7 +34,7 @@ Instrumentos comunes; calibrador GPT con cámara de mezcla; analizador de O₃ o
 
 Repetir preparación, cero y NO base; aplicar orden descendente 160, 120, 80, 40 nmol/mol; repetir nivel 80 y cero final; analizar pendientes por día y pendiente combinada con efecto de día.
 
-**Nota logística:** ver `P0_agenda_practica.md` — la sesión 2 de E04 se agenda como continuación en un día distinto; si no se dispone de esa segunda sesión, se declara la limitación en E15.
+**Nota logística:** ver `P0_agenda_practica.md` — la sesión 2 de E04 se agenda como continuación en un día distinto. Si no se dispone de esa segunda sesión, E15 usa la repetibilidad intra-sesión de `η` (incertidumbre de la pendiente de la sesión 1) y, para la reproducibilidad entre días, un término documental o supuesto etiquetado como `[DOC]`, declarando la falta de sesión 2 como limitación.
 
 ## Tabla de registro
 
@@ -104,6 +104,7 @@ es decir `η=0.970±0.010 (k=2)`. Si la sesión 2 entrega 0.966, la diferencia e
 - Estabilidad <1 nmol/mol en 5 min antes de registrar.
 - Pendiente dentro del criterio aprobado por método, fabricante y sistema de calidad aplicable. Para la práctica, usar 0.95–1.05 como ventana didáctica, no como límite normativo universal.
 - **Criterio normativo EN 14211:** capacidad mínima del convertidor `η≥0.98`. El ejemplo numérico de esta sección (`η=0.970`) **no** cumpliría ese criterio normativo — ilustra un convertidor que debería disparar una acción de mantenimiento o reemplazo, no un resultado aceptable en operación regular. La ventana didáctica 0.95–1.05 sirve para practicar el ajuste y el cálculo de incertidumbre, no para aprobar el convertidor.
+- **Decisión de aceptación:** si `η<0.98`, el resultado es **NO CONFORME**. Acciones: (1) revisar temperatura del convertidor, residencia GPT, mezcla y estado del convertidor, y repetir el nivel afectado; (2) si `η` sigue por debajo de 0.98, reemplazar o reparar el convertidor y repetir E04 completo; (3) mientras tanto, no usar datos de NO₂ obtenidos con este convertidor sin una corrección de `η` documentada e informada. Para el ejemplo (`η=0.970`), la decisión es **NO CONFORME**.
 - Intercepto absoluto ≤2 nmol/mol después de cero e impureza; un valor mayor exige investigar blanco, impureza, sincronización o NOy.
 - `R²≥0.995` y residuos sin curvatura visible para aceptación didáctica.
 - Diferencia de pendientes entre días compatible con sus incertidumbres; si no, incluir precisión intermedia o declarar inestabilidad.
